@@ -8,6 +8,7 @@ authors:
     affiliation: Independent researcher
 version: "1.0"
 date-released: 2026-12-09
+repository-code: "https://github.com/leohmarruda/math_manuscript_polygonal_pairing"
 license:
   - CC-BY-4.0
   - MIT

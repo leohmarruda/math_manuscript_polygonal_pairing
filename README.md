@@ -31,7 +31,6 @@ extends across polygon corners and points into a component exactly at its extrem
 | `numerical/polygon_pairing_near_degenerate_campaign_2026-12-08/` | Campaign on 510 polygons perturbed to within 10⁻²–10⁻³ of a degeneracy |
 | `numerical/near_degenerate_strict_retrace_2026-12-08/` | Strict re-trace that resolves the unresolved and loosely matched cases of the near-degenerate campaign |
 | `formal/polygon_pairing_lean_formalization_2026-12-09/` | Lean 4 / mathlib formalization of the finite identities and of the inequalities behind Lemmas 4.1–4.2 |
-| `supplementary_audits/` | Earlier audits and the research record (see the README there) |
 
 Each folder has its own README with scope and limits.
 
@@ -60,8 +59,8 @@ themselves. Independent specialist review remains necessary.
 
 ## Citing
 
-See [`CITATION.cff`](CITATION.cff). If this repository is archived on Zenodo, cite the DOI
-of the release.
+See [`CITATION.cff`](CITATION.cff). Repository: https://github.com/leohmarruda/math_manuscript_polygonal_pairing. If a release is archived on
+Zenodo, cite its DOI.
 
 ## License
 

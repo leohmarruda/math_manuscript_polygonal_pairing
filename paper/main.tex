@@ -937,16 +937,16 @@ ratio; extremum/saddle pairing alone does not force an aspect-one crossing.
 No statement is made for arbitrary nongeneric polygons or rough Jordan limits.
 
 Correctness and priority have not been independently certified. The
-accompanying research record contains a bounded literature screen, not a
-certificate that the conjecture is still open or that the argument is new.
+literature search behind Section~\ref{subsec:prior} was bounded; it does not
+certify that the conjecture is still open or that the argument is new.
 Neither the symbolic nor the numerical checks of Section~\ref{sec:checks}
 are a verdict on correctness or novelty, and independent specialist review
 remains necessary.
 
 \section{Computational checks}\label{sec:checks}
-Five accompanying audits\,\pending{author: identify the fifth audit} check the displayed cyclic/cofactor, end-distance,
-support-rank and uniform-incidence identities, with numerical incidence
-checks kept separate. The uniform directional-minor identities are exact
+Symbolic checks verify the displayed cyclic/cofactor, end-distance,
+support-rank and uniform-incidence identities, and reclassify every
+diameter found in the numerical campaigns by sampling the distance function. The uniform directional-minor identities are exact
 polynomial identities; their geometric nonvanishing and the global topology
 are analytic steps in the argument. Two numerical campaigns trace every
 interval from every stable diameter by continuation: 1,759 random
@@ -970,11 +970,10 @@ theorem steps, the compactness argument, the semialgebraic dimension counts
 or the classification of compact one-manifolds, and its Jacobian matrices
 are entered by hand rather than derived.
 
-\paragraph{Supplementary material and code availability.} The audits, the
-check scripts, both numerical campaigns, the Lean formalization, the
-research record with its
-literature screen, the list of external inputs and a stepwise internal
-audit are available at \pending{URL or DOI to be supplied by the author}.
+\paragraph{Supplementary material and code availability.} The symbolic
+check scripts, both numerical campaigns and the Lean formalization are
+available at\newline
+\url{https://github.com/leohmarruda/math_manuscript_polygonal_pairing}.
 
 \begin{thebibliography}{9}
 \raggedright
