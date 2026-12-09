@@ -1,12 +1,28 @@
 # Extremum–saddle pairing for polygonal rectangle families
 
-Leo H. M. Arruda — working draft for mathematical review, December 9, 2026.
+Leo H. M. Arruda — unrefereed candidate proof, version 1.0, December 9, 2026.
 
-> **Status.** This is a *candidate* proof, developed with substantial help from AI language
-> models (GPT-6 and Claude Opus) and checked by the author. Its correctness and priority have
-> not been independently certified. The symbolic, numerical and Lean checks in this repository
-> confirm identities, local computations and numerical behavior; they are not a verdict on
-> the correctness or novelty of the argument.
+> **Status:** unrefereed candidate proof. Not reviewed by a specialist; checked by the author,
+> by AI models, symbolically, numerically and partly in Lean 4.
+>
+> **AI use:** the argument was developed with substantial help from AI language models
+> (GPT-6 and Claude Opus), which also wrote most of the check scripts and the Lean code. The
+> author directed the work and checked it, but cannot certify every step.
+>
+> **Verification:** [`paper/notes/VERIFICATION.md`](paper/notes/VERIFICATION.md) lists each
+> step of the proof and how it was checked. Local identities and estimates are checked
+> symbolically and in Lean; the global and topological steps rely on reading only. An
+> adversarial audit by AI models is under way:
+> [`paper/notes/AUDIT_LOG.md`](paper/notes/AUDIT_LOG.md).
+>
+> **Novelty:** no prior proof found within a bounded search dated December 9, 2026; the closest
+> work is Greene–Lobb, arXiv:2604.17116. Report:
+> [`paper/notes/NOVELTY_CHECK_2026-12-09.md`](paper/notes/NOVELTY_CHECK_2026-12-09.md).
+>
+> **Known weak points:** the compactness argument of Lemma 4.1; the neighborhood statement of
+> Lemma 4.2; the assembly into a compact one-manifold (Theorem 1.1); the semialgebraic
+> dimension counts and closure arguments of Section 5. Please report problems, or prior work
+> the search missed, in the [issue tracker](https://github.com/leohmarruda/math_manuscript_polygonal_pairing/issues).
 
 ## The result in one paragraph
 
@@ -25,6 +41,9 @@ extends across polygon corners and points into a component exactly at its extrem
 |---|---|
 | `paper/main.tex`, `paper/main.pdf` | The manuscript |
 | `paper/notes/CHECKS.md` | Which symbolic, numerical and Lean checks were run, and what they show |
+| `paper/notes/VERIFICATION.md` | Step-by-step verification status of the proofs |
+| `paper/notes/NOVELTY_CHECK_2026-12-09.md` | Literature search for prior proofs: sources, verdicts and limits |
+| `paper/notes/AUDIT_LOG.md` | Adversarial audit rounds: objections and their resolutions |
 | `paper/notes/LEAN_FORMALIZATION_NOTE_2026-12-09.md` | Correspondence between Lean theorems and `main.tex` line numbers |
 | `checks/` | SymPy/NumPy checks of the identities in Sections 2, 3 and 5, and an independent re-classification of diameter types |
 | `numerical/polygon_pairing_numerical_campaign_2026-12-08/` | Continuation campaign on 1,759 random simple polygons (N = 3–10) |
@@ -57,10 +76,26 @@ one-manifolds — are argued in the manuscript but not formalized. The numerical
 random perturbations, not adversarial searches, and do not test the hypotheses (H2)–(H3)
 themselves. Independent specialist review remains necessary.
 
+## Changes
+
+Each release is archived on Zenodo. Earlier versions stay available there.
+
+- **v1.0 (2026-12-09)**, first archived release. Changes from the initial upload:
+  - Manuscript: title-page status "unrefereed candidate proof"; Greene–Lobb
+    (arXiv:2604.17116) cited in §1.2; Lemma 4.1 now states that every point of X∖R is a
+    collision (audit round 1, item 1); the placeholders in §7 replaced by the repository
+    link; §7 points to the literature search.
+  - Added `paper/notes/VERIFICATION.md`, `NOVELTY_CHECK_2026-12-09.md` and `AUDIT_LOG.md`.
+  - README status banner; `.zenodo.json` metadata for archiving.
+  - Lean folder: `SHA256SUMS.txt` recomputed after Git's line-ending conversion (ERRATA
+    item 5); no Lean code changed.
+  - Removed the old `supplementary_audits/` folder.
+
 ## Citing
 
-See [`CITATION.cff`](CITATION.cff). Repository: https://github.com/leohmarruda/math_manuscript_polygonal_pairing. If a release is archived on
-Zenodo, cite its DOI.
+See [`CITATION.cff`](CITATION.cff). Repository:
+https://github.com/leohmarruda/math_manuscript_polygonal_pairing. Releases are archived on
+Zenodo; cite the DOI of the version you used.
 
 ## License
 

@@ -19,7 +19,7 @@
 \newcommand{\RR}{\mathcal R}
 \title{Extremum--saddle pairing for polygonal rectangle families\thanks{AI-assisted research draft: developed with substantial help from AI language models (GPT-6 and Claude Opus), checked by the author. Correctness and priority are not independently certified.}}
 \author{Leo H. M. Arruda\\ \small Independent researcher}
-\date{Working draft for mathematical review, December 9, 2026}
+\date{Unrefereed candidate proof, version 1.0, December 9, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -155,7 +155,7 @@ Section~4. Section~4.2 of \cite{trichotomy} also excludes squares at polygon
 corners and uses regularity of vertex maps in an aspect-ratio coordinate;
 (H1)--(H3) instead require rank and corner transversality, and impose
 neither square avoidance at corners nor an aspect-ratio coordinate. We do
-not identify the two generic subsets. \emph{Rectangle Coincidences and
+not identify the two generic subsets. For smooth Jordan curves, Greene and Lobb \cite{greenelobb} prove that, for an open dense set of curves, the space of inscribed rectangles together with binormals is a smooth closed one-manifold, an analogue of the polygonal framework of \cite{trichotomy}; they do not consider whether the binormals are distance extrema or saddles. \emph{Rectangle Coincidences and
 Sweepouts} \cite[\S1, Figure~1 and Theorem~1.2]{sweepouts} distinguishes
 diameters by the relative order of the two boundary arcs at the chord ends:
 a diameter is positively oriented when that order is the same at both ends.
@@ -404,7 +404,7 @@ excluded by the same three-collinear observation. This proves a positive
 lower bound on diameter by contradiction.
 
 Write $u=P_1-P_0$ and $v=P_3-P_0$. At any limit, $P_2=P_0+u+v$ and
-$u\cdot v=0$. A collision of opposite vertices forces $u=v=0$.
+$u\cdot v=0$. If $u$ and $v$ are both nonzero there, the four limit points are distinct and $|\det(u,v)|=|u|\,|v|>0$, so by continuity $\det(u,v)>0$ and the limit lies in $\RR$; every point of $X\setminus\RR$ is therefore a collision. A collision of opposite vertices forces $u=v=0$.
 Every remaining collision is two adjacent equal pairs at a nonzero chord.
 After a cyclic relabeling and a rigid motion, consider a sequence in $\RR$
 with $P_0,P_1\to p=(0,0)$ and $P_2,P_3\to q=(d,0)$, $d>0$. Then $u\neq0$,
@@ -970,6 +970,10 @@ theorem steps, the compactness argument, the semialgebraic dimension counts
 or the classification of compact one-manifolds, and its Jacobian matrices
 are entered by hand rather than derived.
 
+A literature search for prior proofs of the pairing, dated December 9, 2026,
+found none; its sources, verdicts and limits are recorded in the repository
+below.
+
 \paragraph{Supplementary material and code availability.} The symbolic
 check scripts, both numerical campaigns and the Lean formalization are
 available at\newline
@@ -989,6 +993,9 @@ arXiv:1804.00740v4, 2019.
 \bibitem{sweepouts} R. E. Schwartz,
 \emph{Rectangle Coincidences and Sweepouts}, preprint, arXiv:1809.03070v3,
 2018. \url{https://arxiv.org/abs/1809.03070v3}.
+\bibitem{greenelobb} J. E. Greene and A. Lobb,
+\emph{Jordan curves inscribe a positive measure of rectangles}, preprint,
+arXiv:2604.17116v1, 2026. \url{https://arxiv.org/abs/2604.17116v1}.
 \bibitem{fourlines} R. E. Schwartz,
 \emph{Four Lines and a Rectangle}, \emph{Exp. Math.},
 \url{https://doi.org/10.1080/10586458.2019.1671923}; author-hosted

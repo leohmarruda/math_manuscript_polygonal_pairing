@@ -1,0 +1,31 @@
+{
+  "title": "Extremum-saddle pairing for polygonal rectangle families",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0",
+  "publication_date": "2026-12-09",
+  "creators": [
+    {
+      "name": "Arruda, Leo H. M.",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>Unrefereed candidate proof, developed with substantial AI assistance (GPT-6 and Claude Opus) and checked by the author, that for an open dense set of simple polygons each interval component of the space of inscribed rectangles joins a distance-extremal diameter to a distance-saddle diameter (R. E. Schwartz's Saddle Conjecture). Includes the manuscript, symbolic checks, two numerical continuation campaigns, a partial Lean 4 formalization, a step-by-step verification table and a dated literature search.</p><p>Not reviewed by a specialist. See paper/notes/VERIFICATION.md for what has and has not been checked.</p>",
+  "license": "cc-by-4.0",
+  "notes": "Manuscript and notes: CC BY 4.0. Code (Python scripts and Lean sources): MIT.",
+  "keywords": [
+    "inscribed rectangles",
+    "rectangular peg problem",
+    "Saddle Conjecture",
+    "simple polygons",
+    "semialgebraic genericity",
+    "AI-assisted mathematics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/leohmarruda/math_manuscript_polygonal_pairing",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
