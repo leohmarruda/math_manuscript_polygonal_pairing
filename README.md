@@ -1,5 +1,7 @@
 # Extremum–saddle pairing for polygonal rectangle families
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25022328.svg)](https://doi.org/10.5281/zenodo.25022328)
+
 Leo H. M. Arruda — unrefereed candidate proof, version 1.0, December 9, 2026.
 
 > **Status:** unrefereed candidate proof. Not reviewed by a specialist; checked by the author,
@@ -80,7 +82,9 @@ themselves. Independent specialist review remains necessary.
 
 Each release is archived on Zenodo. Earlier versions stay available there.
 
-- **v1.0 (2026-12-09)**, first archived release. Changes from the initial upload:
+- **Since v1.0 (not yet released):** DOI badge and citation for v1.0 added.
+
+- **v1.0 (2026-12-09)**, first archived release, DOI [10.5281/zenodo.25022328](https://doi.org/10.5281/zenodo.25022328). Changes from the initial upload:
   - Manuscript: title-page status "unrefereed candidate proof"; Greene–Lobb
     (arXiv:2604.17116) cited in §1.2; Lemma 4.1 now states that every point of X∖R is a
     collision (audit round 1, item 1); the placeholders in §7 replaced by the repository
@@ -93,9 +97,12 @@ Each release is archived on Zenodo. Earlier versions stay available there.
 
 ## Citing
 
-See [`CITATION.cff`](CITATION.cff). Repository:
-https://github.com/leohmarruda/math_manuscript_polygonal_pairing. Releases are archived on
-Zenodo; cite the DOI of the version you used.
+Arruda, L. H. M. (2026). *Extremum-saddle pairing for polygonal rectangle families*
+(Version 1.0) [Preprint, unrefereed]. Zenodo. https://doi.org/10.5281/zenodo.25022328
+
+See also [`CITATION.cff`](CITATION.cff). Repository:
+https://github.com/leohmarruda/math_manuscript_polygonal_pairing. Each release is archived on
+Zenodo with its own DOI; cite the version you used.
 
 ## License
 
