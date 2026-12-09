@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. It is a candidate proof that has not been independently verified."
+title: "Extremum-saddle pairing for polygonal rectangle families"
+type: software
+authors:
+  - family-names: Arruda
+    given-names: Leo H. M.
+    affiliation: Independent researcher
+version: "1.0"
+date-released: 2026-12-09
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - inscribed rectangles
+  - rectangular peg problem
+  - Saddle Conjecture
+  - simple polygons
+  - semialgebraic genericity
+abstract: >-
+  Candidate proof, developed with substantial AI assistance, that for an open dense set of
+  simple polygons each interval component of the space of inscribed rectangles joins a
+  distance-extremal diameter to a distance-saddle diameter (Schwartz's Saddle Conjecture),
+  with symbolic checks, numerical campaigns and a partial Lean 4 formalization.

@@ -1,0 +1,55 @@
+== baseline
+10 9 twoopt FAIL 7 7 ["(4, ['fail', 'stuck at m=5.55e-17', '1.0', '0'])", "(9, ['fail', 'stuck at m=2.64e-13', '-1.0', '0'])"] 4.3
+<scratch>\trace_tight.py:187: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+18 10 twoopt EXC ValueError('cannot convert float NaN to integer')
+18 8 twoopt FAIL 17 17 ["(2, ['fail', 'stuck at m=7.85e-17', '-1.0', '0'])", "(17, ['fail', 'stuck at m=4.27e-13', '1.0', '0'])"] 8.9
+22 4 convex FAIL 2 2 ["('noninvolution', 1, 2)", "('noninvolution', 2, 0)"] 0.6
+24 9 twoopt FAIL 12 12 ["(1, ['fail', 'stuck at m=5.55e-17', '-1.0', '0'])", "(14, ['fail', 'stuck at m=5.55e-17', '1.0', '0'])"] 8.5
+26 9 twoopt FAIL 13 13 ["(13, ['fail', 'stuck at m=2.22e-16', '1.0', '0'])", "(23, ['fail', 'stuck at m=5.06e-13', '-1.0', '0'])"] 11.8
+29 9 twoopt FAIL 12 12 ["(3, ['fail', 'stuck at m=6.75e-16', '-1.0', '0'])", "(13, ['fail', 'stuck at m=4.75e-16', '1.0', '0'])"] 15.4
+38 6 twoopt FAIL 6 6 ["(1, ['fail', 'nomatch 0.0205', '-1.0', '0'])", "('noninvolution', 3, 1)"] 1.0
+41 10 twoopt FAIL 17 17 ["(23, ['fail', 'stuck at m=4.34e-16', '1.0', '0'])", "(33, ['fail', 'stuck at m=2.23e-13', '-1.0', '0'])"] 3.2
+42 10 twoopt FAIL 14 14 ["(8, ['fail', 'stuck at m=3.44e-11', '1.0', '0'])", "(20, ['fail', 'stuck at m=1.11e-16', '-1.0', '0'])"] 2.4
+54 8 twoopt EXC ValueError('cannot convert float NaN to integer')
+55 8 twoopt EXC ValueError('cannot convert float NaN to integer')
+60 4 twoopt FAIL 1 1 ["(1, ['fail', 'nomatch 0.0207', '-1.0', '0'])", "('noninvolution', 0, 1)"] 0.1
+62 10 twoopt FAIL 11 11 ["(13, ['fail', 'nomatch 0.0204', '-1.0', '0'])", "('noninvolution', 6, 13)"] 2.8
+64 8 twoopt FAIL 14 14 ["(4, ['fail', 'stuck at m=6.21e-17', '1.0', '0'])", "(19, ['fail', 'stuck at m=2.73e-13', '-1.0', '0'])"] 2.4
+66 9 twoopt FAIL 16 16 ["(2, ['fail', 'stuck at m=3.51e-16', '1.0', '0'])", "(17, ['fail', 'stuck at m=5.55e-17', '-1.0', '0'])"] 3.4
+== tight
+10 9 twoopt OK 7 7 [] 17.4
+18 10 twoopt OK 15 15 [] 40.0
+18 8 twoopt OK 17 17 [] 43.6
+22 4 convex OK 2 2 [] 3.7
+24 9 twoopt OK 12 12 [] 39.1
+26 9 twoopt OK 13 13 [] 6.9
+29 9 twoopt OK 12 12 [] 8.7
+38 6 twoopt OK 6 6 [] 5.0
+41 10 twoopt OK 17 17 [] 12.7
+42 10 twoopt OK 14 14 [] 11.6
+54 8 twoopt OK 10 10 [] 6.1
+55 8 twoopt OK 5 5 [] 3.6
+60 4 twoopt OK 1 1 [] 0.3
+62 10 twoopt OK 11 11 [] 12.7
+64 8 twoopt OK 14 14 [] 9.4
+66 9 twoopt OK 16 16 [] 10.3
+== tighter
+10 9 twoopt OK 7 7 [] 18.7
+18 10 twoopt OK 15 15 [] 41.8
+18 8 twoopt OK 17 17 [] 47.5
+22 4 convex OK 2 2 [] 4.3
+24 9 twoopt OK 12 12 [] 39.6
+26 9 twoopt OK 13 13 [] 34.1
+29 9 twoopt OK 12 12 [] 42.5
+38 6 twoopt OK 6 6 [] 22.0
+41 10 twoopt OK 17 17 [] 52.0
+42 10 twoopt OK 14 14 [] 111.4
+54 8 twoopt OK 10 10 [] 28.7
+55 8 twoopt OK 5 5 [] 12.3
+60 4 twoopt OK 1 1 [] 1.0
+62 10 twoopt OK 11 11 [] 56.7
+64 8 twoopt OK 14 14 [] 75.5
+66 9 twoopt OK 16 16 [] 81.4
+
+[exited with code 0]

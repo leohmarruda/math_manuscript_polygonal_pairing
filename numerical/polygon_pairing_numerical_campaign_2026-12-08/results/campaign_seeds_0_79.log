@@ -1,0 +1,45 @@
+100 / 1920 32 s
+200 / 1920 62 s
+FAIL 10 9 twoopt [(4, ['fail', 'stuck at m=5.55e-17', '1.0', '0']), (9, ['fail', 'stuck at m=2.64e-13', '-1.0', '0'])]
+300 / 1920 90 s
+400 / 1920 122 s
+<scratch>\v4/rectangle_pairing_review_2026-10-20_v4/evidence/trace.py:185: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+EXC 18 10 twoopt ValueError('cannot convert float NaN to integer')
+FAIL 18 8 twoopt [(2, ['fail', 'stuck at m=7.85e-17', '-1.0', '0']), (17, ['fail', 'stuck at m=4.27e-13', '1.0', '0'])]
+500 / 1920 450 s
+FAIL 22 4 convex [('noninvolution', 1, 2), ('noninvolution', 2, 0)]
+600 / 1920 472 s
+FAIL 24 9 twoopt [(1, ['fail', 'stuck at m=5.55e-17', '-1.0', '0']), (14, ['fail', 'stuck at m=5.55e-17', '1.0', '0'])]
+700 / 1920 497 s
+FAIL 26 9 twoopt [(13, ['fail', 'stuck at m=2.22e-16', '1.0', '0']), (23, ['fail', 'stuck at m=5.06e-13', '-1.0', '0'])]
+800 / 1920 526 s
+FAIL 29 9 twoopt [(3, ['fail', 'stuck at m=6.75e-16', '-1.0', '0']), (13, ['fail', 'stuck at m=4.75e-16', '1.0', '0'])]
+900 / 1920 702 s
+FAIL 38 6 twoopt [(1, ['fail', 'nomatch 0.0205', '-1.0', '0']), ('noninvolution', 3, 1)]
+1000 / 1920 833 s
+FAIL 41 10 twoopt [(23, ['fail', 'stuck at m=4.34e-16', '1.0', '0']), (33, ['fail', 'stuck at m=2.23e-13', '-1.0', '0'])]
+FAIL 42 10 twoopt [(8, ['fail', 'stuck at m=3.44e-11', '1.0', '0']), (20, ['fail', 'stuck at m=1.11e-16', '-1.0', '0'])]
+1100 / 1920 883 s
+1200 / 1920 933 s
+1300 / 1920 967 s
+EXC 54 8 twoopt ValueError('cannot convert float NaN to integer')
+<scratch>\v4/rectangle_pairing_review_2026-10-20_v4/evidence/trace.py:185: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+EXC 55 8 twoopt ValueError('cannot convert float NaN to integer')
+1400 / 1920 987 s
+FAIL 60 4 twoopt [(1, ['fail', 'nomatch 0.0207', '-1.0', '0']), ('noninvolution', 0, 1)]
+1500 / 1920 1000 s
+FAIL 64 8 twoopt [(4, ['fail', 'stuck at m=6.21e-17', '1.0', '0']), (19, ['fail', 'stuck at m=2.73e-13', '-1.0', '0'])]
+FAIL 62 10 twoopt [(13, ['fail', 'nomatch 0.0204', '-1.0', '0']), ('noninvolution', 6, 13)]
+1600 / 1920 1016 s
+FAIL 66 9 twoopt [(2, ['fail', 'stuck at m=3.51e-16', '1.0', '0']), (17, ['fail', 'stuck at m=5.55e-17', '-1.0', '0'])]
+1700 / 1920 1035 s
+1800 / 1920 1048 s
+1900 / 1920 1063 s
+Counter({'ok': 1743, 'generic': 161, 'FAIL': 13, 'exc': 3})
+m=3.51e-16', '1.0', '0']), (17, ['fail', 'stuck at m=5.55e-17', '-1.0', '0'])]
+1700 / 1920 964 s
+1800 / 1920 1006 s
+1900 / 1920 1038 s
+Counter({'ok': 1743, 'generic': 161, 'FAIL': 13, 'exc': 3})

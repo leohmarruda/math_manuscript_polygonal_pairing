@@ -1,0 +1,30 @@
+22 failed polygons
+1 5 nearend 0.001 -> None
+2 6 nearend 0.001 -> None
+0 5 nearend 0.001 -> None
+2 6 nearedge 0.001 -> cut2e-6_tightmatch
+0 9 perp 0.001 -> cut2e-6_tightmatch
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+2 5 perp 0.01 -> cut2e-6_eps1e-3
+1 9 nearend 0.01 -> cut2e-6_tightmatch
+3 6 perp 0.003 -> None
+4 4 nearend 0.001 -> None
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+1 9 nearend 0.003 -> None
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+4 6 nearend 0.001 -> None
+2 8 flat 0.001 -> None
+1 6 perp 0.001 -> None
+2 8 nearend 0.001 -> None
+2 8 nearedge 0.003 -> cut2e-6_tightmatch
+0 10 nearend 0.001 -> None
+0 7 nearend 0.001 -> None
+1 9 flat 0.001 -> None
+1 9 perp 0.001 -> None
+0 7 nearedge 0.003 -> cut2e-6_eps1e-3
+2 8 nearend 0.01 -> None
+2 8 parallel 0.001 -> None
+Counter({None: 16, 'cut2e-6_tightmatch': 4, 'cut2e-6_eps1e-3': 2})

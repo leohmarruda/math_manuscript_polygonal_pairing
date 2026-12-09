@@ -1,0 +1,1004 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,float}
+\setlength{\emergencystretch}{2em}
+\newcommand{\url}[1]{{\small\ttfamily\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pending}[1]{\textbf{[#1]}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\title{Extremum--saddle pairing for polygonal rectangle families\thanks{AI-assisted research draft: developed with substantial help from AI language models (GPT-6 and Claude Opus), checked by the author. Correctness and priority are not independently certified.}}
+\author{Leo H. M. Arruda\\ \small Independent researcher}
+\date{Working draft for mathematical review, December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Schwartz's Saddle Conjecture asserts that, for a generic polygon, each
+interval component of the space of inscribed rectangles joins a
+distance-extremal diameter to a distance-saddle diameter. We give a
+candidate proof of this statement for an open dense set of simple polygons
+with a fixed number of vertices, with no restriction on the order in which
+the vertices of a rectangle occur along the polygon. The method is an
+orientation of the space of inscribed rectangles, defined by cofactors of
+the constraint Jacobian. It is invariant under cyclic relabeling, extends
+across polygon corners, and points into a component exactly at its extremal
+end. The required open dense class of polygons is constructed directly. The
+argument gives neither an extension to arbitrary singular polygons nor a new
+existence result for inscribed squares.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Inscribed rectangles; rectangular peg problem;
+Saddle Conjecture; simple polygons; orientation; semialgebraic genericity.
+
+\noindent\textbf{MSC 2020.} Primary 51M04; Secondary 14P10, 53A04.
+
+\section{Introduction}\label{sec:statement}
+Schwartz studied the space of rectangles inscribed in a polygon as a
+one-dimensional object whose ends are special chords, the diameters, each of
+which is either an extremum or a saddle of the distance between its
+endpoints. His Saddle Conjecture asserts that, for a generic polygon, every
+interval component of this space joins an extremal diameter to a saddle
+diameter. He proved it for generic convex quadrilaterals
+\cite[\S3.1]{fourlines},\footnote{Section and page references to Schwartz's
+papers refer to the preprint versions listed in the bibliography.} observed
+it experimentally for graceful components \cite[\S1]{coincidence}, and set
+up the generic manifold framework in \cite{trichotomy}. This paper gives a
+candidate proof for an open dense set of simple polygons with any number
+$N\ge3$ of vertices, with no restriction on the order in which the vertices
+of a rectangle occur along the polygon (Theorems~\ref{thm:conditional}
+and~\ref{thm:generic}). The mechanism is an orientation of the space of
+inscribed rectangles that is invariant under cyclic relabeling, extends
+across polygon corners and points into each component exactly at its
+extremal end. Section~\ref{subsec:prior} compares hypotheses and
+conclusions with Schwartz's work in detail.
+
+\subsection{Setting and statement}\label{subsec:setting}
+
+Let $\PP_N\subset\R^{2N}$ be the open space of simple labeled $N$-gons,
+$N\geq3$. Either boundary orientation is allowed. Parametrize a polygon
+$\Gamma$ affinely on each edge by an oriented parameter circle $\T$.
+The traversal orientation is a convention: reversing it reverses four
+parameter differentials, so preserves their product orientation.
+
+A labeled rectangle is a tuple $t=(t_0,t_1,t_2,t_3)$ of distinct parameters
+whose points $P_i=\Gamma(t_i)$ occur counterclockwise around a nondegenerate
+Euclidean rectangle. Their order along $\Gamma$ is not prescribed. A rectangle is called \emph{graceful} when its counterclockwise vertex
+order agrees with the counterclockwise boundary order of the polygon,
+independently of the chosen parameter orientation. Agreement with the
+reverse boundary order is a separate order type. Gracefulness is invariant
+under cyclic relabeling. Put
+\begin{equation}\label{eq:F}
+ E=P_0-P_1+P_2-P_3,\qquad
+ K=(P_1-P_0)\cdot(P_3-P_0),\qquad F=(E_x,E_y,K).
+\end{equation}
+Among distinct points, $F=0$ is the rectangle equation; counterclockwise
+orientation selects one open part of its zero locus. Denote that part by
+$\RR$, and put $X=\overline{\RR}\subset\T^4$. We take the closure of
+rectangles, not the full zero set of $F$, which contains irrelevant diagonal
+configurations.
+
+Write $\Phi(p,q)=|p-q|^2/2$. A \emph{stable diameter} is an unordered nonzero
+chord $pq$ with at least one polygon-corner endpoint, perpendicular to the edge
+at any edge-interior endpoint, and with the two open incident rays at each
+corner strictly on one side of the perpendicular line through that corner.
+It is \emph{extremal} if it is a strict local minimum or maximum of $\Phi$
+on the product of the two curve neighborhoods. A \emph{saddle} has four
+alternating distance sectors there. No ordinary Hessian at a corner is used.
+
+\paragraph{Terminology.} An \emph{interval component} of $X$ is a component
+homeomorphic to a closed interval; it is \emph{graceful} when its
+nondegenerate rectangles are graceful, which is well defined by
+Theorem~\ref{thm:conditional}. An \emph{edge cell} is a product of four open
+edges in $\T^4$. The four \emph{boundary states} of a stable diameter $pq$
+are the degenerate tuples
+\begin{equation}\label{eq:states}
+(p,p,q,q),\quad(p,q,q,p),\quad(q,q,p,p),\quad(q,p,p,q),
+\end{equation}
+in which two adjacent labels sit at each chord endpoint. A \emph{support
+assignment} chooses for each rectangle vertex a polygon edge containing it.
+Its \emph{full-line locus} is the set of rectangles whose vertices lie on the
+full supporting lines of the assigned edges, and its \emph{physical locus}
+is the part of that set whose vertices lie on the assigned edges
+themselves, that is, the corresponding part of $\RR$.
+
+Consider these hypotheses:
+\begin{description}
+\item[(H1)] Incident edges are noncollinear; distinct edge lines are not
+parallel; no chord between polygon vertices is perpendicular to an incident
+edge at either endpoint.
+\item[(H2)] At each rectangle whose vertices lie in open edges, the derivative
+of $F$ in the four edge parameters has rank three.
+\item[(H3)] No rectangle contains two polygon corners. At a one-corner
+rectangle, the derivative of $F$ in the other three parameters is invertible.
+\end{description}
+
+\begin{theorem}[Conditional pairing]\label{thm:conditional}
+Under (H1)--(H3), $X$ is a compact piecewise smooth one-manifold with boundary.
+Every stable diameter gives exactly four cyclically related boundary states,
+each incident to one interval component. Each interval joins an extremal end
+to a saddle end. Quotienting by cyclic relabeling gives a perfect matching
+between unordered extremal and unordered saddle diameters.
+
+Every labeled interval has constant cyclic order of its four curve parameters.
+The quotient matching inherits that order up to cyclic relabeling.
+\end{theorem}
+
+\noindent\textit{Remark.} Circle components are allowed and contribute no
+ends.
+
+\begin{theorem}[Genericity]\label{thm:generic}
+For every fixed $N\geq3$, an open dense subset $U_N\subset\PP_N$ satisfies
+(H1)--(H3). Consequently Theorem~\ref{thm:conditional} applies on $U_N$.
+\end{theorem}
+
+\subsection{Relation to prior work}\label{subsec:prior}
+Schwartz formulated the componentwise extremum--saddle assertion as the
+Saddle Conjecture and proved its generic convex-quadrilateral case
+\cite[\S3.1]{fourlines}. In
+\emph{Inscribed Rectangle Coincidences} \cite[\S1, p.~4]{coincidence} he
+reports the extremum--saddle pairing experimentally for graceful components,
+called graceful arcs there, and anticipates it for the other components;
+Corollary~\ref{cor:graceful} is the corresponding statement for graceful
+components. The generic manifold framework comes from \emph{A Trichotomy for
+Rectangles Inscribed in Jordan Loops} \cite{trichotomy}, Theorem~1.5 and
+Section~4. Section~4.2 of \cite{trichotomy} also excludes squares at polygon
+corners and uses regularity of vertex maps in an aspect-ratio coordinate;
+(H1)--(H3) instead require rank and corner transversality, and impose
+neither square avoidance at corners nor an aspect-ratio coordinate. We do
+not identify the two generic subsets. \emph{Rectangle Coincidences and
+Sweepouts} \cite[\S1, Figure~1 and Theorem~1.2]{sweepouts} distinguishes
+diameters by the relative order of the two boundary arcs at the chord ends:
+a diameter is positively oriented when that order is the same at both ends.
+This criterion does not refer to the distance function. The inward
+orientation sign used here instead separates extremal from saddle
+diameters. The contribution of this paper is that mechanism: an
+orientation of $X$ compatible with cyclic relabeling, together with its two
+polygonal end signs. No originality is claimed for the component framework,
+the total count of diameters, or the reductions to conics on supporting
+lines.
+
+\begin{lemma}[Terminology]\label{lem:terminology}
+Under (H1), stable diameters coincide with the diameters of
+\cite[\S3.1]{fourlines}, and the non-extreme diameters of
+\cite[\S3.1]{fourlines} are exactly the saddles defined above.
+\end{lemma}
+The proof uses the distance expansions of Section~\ref{sec:ends} and is
+given in Section~\ref{subsec:termproof}.
+
+\subsection{Organization}
+Section~\ref{sec:orientation} orients $X$ and shows that the orientation
+does not depend on the labeling and extends across polygon corners.
+Section~\ref{sec:ends} computes, for the two kinds of stable diameter, the
+local branch of rectangles, the inward sign of the orientation and the
+distance type, and proves Lemma~\ref{lem:terminology}.
+Section~\ref{sec:compactification} shows that the ends of $X$ are exactly
+the boundary states of stable diameters and proves
+Theorem~\ref{thm:conditional} and Corollary~\ref{cor:graceful}.
+Section~\ref{sec:genericity} constructs the open dense class of
+Theorem~\ref{thm:generic}. Section~\ref{sec:scope} records the scope of the
+results and Section~\ref{sec:checks} the computational checks.
+
+\section{Orientation and nondegenerate corner crossings}\label{sec:orientation}
+This section orients $X$ and shows that the orientation does not depend on
+the labeling and extends across polygon corners.
+
+On an edge cell, set $\Omega=dt_0\wedge dt_1\wedge dt_2\wedge dt_3$.
+At a rank-three zero, the equation
+\begin{equation}\label{eq:orientation}
+ \iota_V\Omega=dE_x\wedge dE_y\wedge dK
+\end{equation}
+defines a nonzero kernel vector and hence an orientation. In positive
+coordinates, $V_i=(-1)^i\det DF_{\widehat i}$, with zero-based indexing:
+the left side is $\sum_i(-1)^iV_i\,dt_0\wedge\cdots\wedge\widehat{dt_i}
+\wedge\cdots\wedge dt_3$, and the coefficient of the same $3$-form on the
+right is $\det DF_{\widehat i}$. By Laplace expansion $DF\,V=0$, and
+$V\ne0$ exactly when $DF$ has rank three. Positive parameter-density
+changes rescale it positively.
+
+For $c(P_0,P_1,P_2,P_3)=(P_1,P_2,P_3,P_0)$ and $u=P_1-P_0$,
+\begin{equation}\label{eq:cyclic}
+ E\circ c=-E,\qquad K\circ c=-K-u\cdot E.
+\end{equation}
+Write $F'$ for the constraints of the relabeled tuple and
+$t'_j=t_{j+1}$ for its parameters, indices mod $4$. On $F=0$ we have $E=0$,
+so \eqref{eq:cyclic} gives $dF'=M\,dF$ with
+\[
+ M=\begin{pmatrix}-1&0&0\\0&-1&0\\-u_x&-u_y&-1\end{pmatrix},\qquad \det M=-1,
+\]
+while $\Omega'=dt_1\wedge dt_2\wedge dt_3\wedge dt_0=-\Omega$. Hence the
+vector $V'$ defined by $\iota_{V'}\Omega'=dF'_1\wedge dF'_2\wedge dF'_3$
+satisfies $-\iota_{V'}\Omega=-\iota_V\Omega$, so $V'=V$: $c$ preserves the
+induced orientation. A rotation acts on $(E_x,E_y)$ by a matrix of
+determinant one and leaves $K$ unchanged, so orientation-preserving plane
+rotations preserve it too.
+
+\begin{lemma}[Corner gluing]\label{lem:gluing}
+At a one-corner rectangle satisfying (H3), the two incident edge cells form
+one local piecewise smooth interval, with agreeing orientations.
+\end{lemma}
+\begin{proof}
+If the corner parameter is $t_i$, apply the implicit function theorem on the
+two extended incident lines, solving for the other three parameters.
+The resulting graphs over the negative and positive sides of $t_i=0$ meet
+at the same point. Distinctness and positive geometric orientation persist.
+The signed cofactor deleting column $i$ depends on the point $P_i$ and the
+other three edge tangents, but not on the one-sided tangent at $P_i$.
+It has the same nonzero limit from both sides. Since $V_i=(-1)^iC_i$, the
+parameter $t_i$ is strictly monotone along the oriented curve on both
+sides, in the same sense, so the orientations cross $t_i=0$ in the same
+direction. Neighborhoods of the other vertices lie in
+their unique open edges; thus these graphs exhaust the nearby physical locus.
+\end{proof}
+
+\section{The two stable end models}\label{sec:ends}
+This section analyzes $X$ near a stable diameter in its two possible forms,
+computes there the inward sign of the orientation and the distance type,
+and proves Lemma~\ref{lem:terminology}.
+
+Place the chord endpoints at $p=(0,0)$ and $q=(d,0)$, $d>0$.
+Normalize corner ray coordinates by absolute horizontal displacement.
+
+\subsection{Two corners}
+Use outward coordinates $r_i\geq0$ with
+\begin{equation}\label{eq:ccpoints}
+\begin{aligned}
+P_0&=(\eta_p r_0,\alpha r_0),&P_1&=(\eta_p r_1,\beta r_1),\\
+P_2&=(d+\eta_q r_2,\gamma r_2),&P_3&=(d+\eta_q r_3,\delta r_3),
+\end{aligned}
+\end{equation}
+where $\eta_p,\eta_q\in\{-1,1\}$,
+$k_p=\alpha-\beta>0$ and $k_q=\delta-\gamma>0$.
+At the collision,
+\begin{equation}\label{eq:cckernel}
+DF(0)=\begin{pmatrix}
+\eta_p&-\eta_p&\eta_q&-\eta_q\\
+\alpha&-\beta&\gamma&-\delta\\
+-d\eta_p&d\eta_p&0&0
+\end{pmatrix},\qquad
+\cof DF(0)=-d\eta_p\eta_q(k_q,k_q,k_p,k_p).
+\end{equation}
+The rank is three and the kernel has a strictly positive vector
+$w=(k_q,k_q,k_p,k_p)$. The implicit function theorem gives a unique local
+curve; its positive half lies in the positive orthant and its negative half
+in the negative orthant. The positive half is counterclockwise, since
+$P_0-P_1$ points upward to first order and the long separation tends rightward.
+
+At each corner the polygon parameter runs inward along one ray and outward
+along the other. So near $p$ the differences $t_0-t_p$ and $t_1-t_p$ are
+positive multiples of $r_0$ and $-r_1$, or of $-r_0$ and $r_1$, and
+$dt_0\wedge dt_1$ is a negative multiple of $dr_0\wedge dr_1$; likewise at
+$q$. The two negative signs cancel, so
+$\Omega=\kappa\,dr_0\wedge dr_1\wedge dr_2\wedge dr_3$ with $\kappa>0$, and
+$V$ is a positive multiple of $\cof DF$ in these coordinates, that is, of
+$-d\eta_p\eta_q\,w$. The inward direction at the collision is $w$, so the
+inward orientation sign is $-\eta_p\eta_q$.
+
+For arbitrary nearby endpoints $p'=(\eta_ps,ms)$,
+$q'=(d+\eta_qt,nt)$ on the corresponding rays, $s,t\geq0$,
+\begin{equation}\label{eq:ccdistance}
+\Phi(p',q')-d^2/2=d(\eta_qt-\eta_ps)
++\tfrac12\big((\eta_qt-\eta_ps)^2+(nt-ms)^2\big).
+\end{equation}
+The signs $(-1,+1)$ give a strict minimum, and $(+1,-1)$ a strict maximum.
+The first-order bounds are uniform over the finitely many ray choices.
+For equal signs $\eta_p=\eta_q=\eta$, use signed corner parameters
+$\sigma,\tau$ with $s=|\sigma|$, $t=|\tau|$, and write $f$ for the left
+side of \eqref{eq:ccdistance}. In each closed quadrant,
+$f=d\eta(t-s)+O((s+t)^2)$, with $\partial f/\partial t=d\eta+O(s+t)$ and
+$\partial f/\partial s=-d\eta+O(s+t)$. Near the origin the zero set in each
+quadrant is therefore one arc $t=s+O(s^2)$, which meets the axes only at
+the origin, and $f$ has opposite signs on its two sides. The four arcs
+divide a neighborhood into four sectors on which the sign of $f$
+alternates: a saddle.
+Thus the inward orientation sign is positive at extrema and negative at saddles.
+
+\subsection{One corner and one edge interior}
+The edge at $q$ is vertical. Put
+\begin{equation}\label{eq:cepoints}
+P_0=(\eta r_0,\alpha r_0),\quad P_1=(\eta r_1,\beta r_1),\quad
+P_2=(d,y_2),\quad P_3=(d,y_3),\quad k=\alpha-\beta>0.
+\end{equation}
+The equations $E=0$ give $r_0=r_1=h$ and $y_3-y_2=kh$.
+On these equations $K=-kh(y_3-\alpha h)$.
+The factor $h=0$ gives only repeated points and is excluded from $\RR$.
+Every nearby nondegenerate rectangle is therefore on the exact branch
+\begin{equation}\label{eq:cebranch}
+(r_0,r_1,y_2,y_3)=(h,h,\beta h,\alpha h),\qquad h>0.
+\end{equation}
+Its width $d-\eta h$ and height $kh$ are positive for small $h$.
+In the coordinate order displayed above,
+\begin{equation}\label{eq:cekernel}
+\cof DF=\eta kh(1,1,\beta,\alpha),\qquad
+\Omega=-\kappa\,dr_0\wedge dr_1\wedge dy_2\wedge dy_3,\quad\kappa>0.
+\end{equation}
+Here the edge-coordinate pair contributes a positive square of the same
+parameter speed, and the sole corner pair contributes a negative sign, as
+in the two-corner case. Thus $V$ is a positive multiple of
+$-\eta kh(1,1,\beta,\alpha)$. The inward tangent of the branch
+\eqref{eq:cebranch} is $(1,1,\beta,\alpha)$, so the inward sign is $-\eta$.
+
+For $p'=(\eta s,ms)$, $q'=(d,y)$,
+\begin{equation}\label{eq:cedistance}
+\Phi(p',q')-d^2/2=-d\eta s+\tfrac12s^2+\tfrac12(y-ms)^2.
+\end{equation}
+If $\eta=-1$ this is a strict minimum. If $\eta=1$, let $\sigma$ be the
+signed corner parameter, $s=|\sigma|$, and $Y=y-m(\sigma)s$, where
+$m(\sigma)$ is the slope of the ray containing $p'$; this piecewise linear
+change of coordinates is a homeomorphism near the origin. Then
+$f=-ds+\tfrac12s^2+\tfrac12Y^2$, whose zero set $Y=\pm\sqrt{2ds-s^2}$ is
+four half-branches leaving the origin, one in each quadrant of
+$(\sigma,Y)$. The function is negative between them around the
+$\sigma$-axis and positive around the $Y$-axis: four alternating sectors,
+a saddle.
+A maximum is impossible because variation along the edge increases distance.
+Again the inward sign is positive at extrema and negative at saddles.
+Exchanging the chord endpoints uses a rotation by $\pi$ and $c^2$, which
+preserve the orientation convention.
+
+\subsection{Proof of Lemma~\ref{lem:terminology}}\label{subsec:termproof}
+\begin{proof}[Proof of Lemma~\ref{lem:terminology}]
+The definition in \cite[\S3.1]{fourlines} requires the incident edge union at each endpoint to lie
+in a closed halfplane of the perpendicular line. At an edge-interior point,
+a straight segment can satisfy this only by lying in that line, so the edge
+is perpendicular to the chord. Two interior endpoints would require parallel
+distinct edges; the same edge cannot contain a nonzero perpendicular chord.
+At a corner, failure of strictness would make an incident edge perpendicular
+to the chord. If the other endpoint is a corner, (H1) excludes this. If it is
+interior to an edge, the two edges would be parallel; if they are the same
+edge, the chord would be both parallel and perpendicular to it. Thus strictness
+holds. Conversely the stable condition implies the closed-halfplane condition.
+The distance expansions \eqref{eq:ccdistance} and \eqref{eq:cedistance} give precisely strict
+minima, strict maxima and the four-sector saddles, proving the last assertion.
+\end{proof}
+
+\section{Compactification and the matching}\label{sec:compactification}
+This section shows that the ends of $X$ are exactly the boundary states of
+stable diameters, proves Theorem~\ref{thm:conditional} and records its
+restriction to graceful components.
+
+\begin{lemma}[Collision classification]\label{lem:collisions}
+Under (H1), rectangle diameter has a positive lower bound, and each collision
+limit of $\RR$ is a boundary state of a stable diameter.
+\end{lemma}
+\begin{proof}
+Suppose rectangle diameters tend to zero. Compactness gives a convergent
+subsequence of the four parameters; all four images have the same limit.
+Injectivity of the polygon parametrization identifies their parameter limits.
+A fixed neighborhood of that parameter maps to a segment or to two
+noncollinear outward rays from a corner $O$. Eventually every rectangle
+vertex lies in this neighborhood.
+
+A nondegenerate rectangle has at most two vertices on a line. If $O$ is
+not a vertex, four vertices on two rays must therefore split 2+2.
+There are exactly two types of pair partition of the cyclic rectangle
+labels, and Table~\ref{tab:partitions} excludes both.
+\begin{table}[H]\centering\small
+\caption{Pair partitions of the rectangle labels when the four vertices lie
+on two rays from a point $O$ that is not a rectangle vertex.}\label{tab:partitions}
+\begin{tabular}{p{.30\linewidth}p{.60\linewidth}}
+\toprule
+Partition up to cyclic relabeling & Exclusion \\
+\midrule
+Adjacent pairs: 01 and 23 & Their lines support opposite rectangle sides,
+so are parallel, whereas the two ray lines intersect at $O$. \\
+Opposite pairs: 02 and 13 & The common diagonal midpoint must be $O$,
+the intersection of the ray lines. Two distinct points on one outward
+ray cannot have midpoint $O$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+If $O$ itself is a rectangle vertex, its three companions lie on the two
+rays, so at least two companions lie on one ray. Together with $O$ these
+are three collinear rectangle vertices, impossible. A single segment is
+excluded by the same three-collinear observation. This proves a positive
+lower bound on diameter by contradiction.
+
+Write $u=P_1-P_0$ and $v=P_3-P_0$. At any limit, $P_2=P_0+u+v$ and
+$u\cdot v=0$. A collision of opposite vertices forces $u=v=0$.
+Every remaining collision is two adjacent equal pairs at a nonzero chord.
+After a cyclic relabeling and a rigid motion, consider a sequence in $\RR$
+with $P_0,P_1\to p=(0,0)$ and $P_2,P_3\to q=(d,0)$, $d>0$. Then $u\neq0$,
+$u\to0$ and $v\to q-p$. Put $\hat u=u/|u|$.
+
+\emph{(L1) The short side becomes vertical.} Since $u\cdot v=0$,
+\[
+ |\hat u_x|=\frac{|\hat u\cdot(q-p)|}{d}
+ =\frac{|\hat u\cdot((q-p)-v)|}{d}
+ \le\frac{|v-(q-p)|}{d}\longrightarrow0 .
+\]
+
+\emph{(L2) Interior endpoints.} If $q$ lies in an open edge $\ell$, then
+eventually $P_2,P_3\in\ell$, so $u=P_2-P_3$ is parallel to $\ell$, and
+(L1) makes $\ell$ perpendicular to the chord. The same holds at $p$, using
+$u=P_1-P_0$. If both endpoints were edge-interior, both edges would be
+perpendicular to the chord. Distinct edge lines would then be parallel,
+which (H1) excludes; a common line would contain $p$ and $q$, hence be
+parallel to the chord. Thus at least one endpoint is a corner.
+
+Now let $p$ be a corner. Choose $\varepsilon>0$ such that near $p$ the
+polygon is $\rho_a\cup\rho_b$, where $\rho_a=\{sa:0\le s\le\varepsilon\}$,
+$\rho_b=\{sb:0\le s\le\varepsilon\}$ and $a,b$ are noncollinear unit
+vectors. Eventually $P_0,P_1\in\rho_a\cup\rho_b$. There are finitely many
+ways to place them on the two rays, so after passing to a subsequence this
+placement is constant.
+
+\emph{(A) No edge incident to $p$ is perpendicular to the chord.} Suppose
+the edge $e\supset\rho_a$ has $a_x=0$. If $q$ is a corner, $pq$ is a chord
+between polygon vertices perpendicular to an incident edge, which (H1)
+excludes. If $q$ lies in an open edge $\ell$, then (L2) makes $\ell$
+perpendicular to the chord as well. Distinct lines of $e$ and $\ell$ would
+be parallel, which (H1) excludes; a common line would contain $p$ and $q$,
+hence be parallel to the chord, impossible since $d>0$. Hence $a_x\neq0$
+and likewise $b_x\neq0$.
+
+\emph{(B) The pair does not collapse on one ray.} If $P_0,P_1\in\rho_a$,
+possibly with one of them equal to $p$, then $u=(s_1-s_0)a\neq0$ and
+$\hat u=\pm a$. By (L1), $a_x=0$, contradicting (A). Hence, after possibly
+exchanging the names of the rays, $P_0=sa$ and $P_1=tb$ with $s,t>0$.
+
+\emph{(C) Equal horizontal signs.} Suppose $a_x$ and $b_x$ have opposite
+signs, and put $m=\min(|a_x|,|b_x|)>0$. Then $u=tb-sa$ satisfies
+\[
+ |u_x|=t|b_x|+s|a_x|\geq m(s+t),\qquad |u|\leq t|b|+s|a|=s+t,
+\]
+so $|\hat u_x|\geq m$ along the whole subsequence, contradicting (L1).
+Thus $a_x$ and $b_x$ are nonzero with a common sign $\eta$. The line
+through $p$ perpendicular to the chord is $x=0$, and both open rays
+$\{sa:s>0\}$ and $\{sb:s>0\}$ lie strictly in its side $\sgn x=\eta$.
+This is precisely the stable condition at $p$. Applying (A)--(C) at $q$
+when it is a corner, with $u=P_2-P_3$, and (L2) at an interior endpoint,
+the limit chord is a stable diameter.
+\end{proof}
+
+\begin{lemma}[Full local support]\label{lem:support}
+Near each boundary state of a stable diameter, every rectangle of $\RR$
+has the support assignment used in Section~\ref{sec:ends}.
+\end{lemma}
+\begin{proof}
+Use a rotation and, if necessary, a cyclic relabeling to put the state
+at $(p,p,q,q)$, where $p=(0,0)$ and $q=(d,0)$ with $d>0$. At a corner
+endpoint write each incident open ray as $\{r(\eta,m):r>0\}$. Stability
+gives nonzero horizontal components and a sign $\eta\in\{-1,1\}$ common to
+both rays at that corner; noncollinearity then gives distinct slopes $m$.
+Let $\chi\in(0,1]$ be the least absolute horizontal component of a unit
+incident ray vector at the corner endpoints, $m_{\max}$ the largest $|m|$, and
+$g>0$ the least slope gap $|m_a-m_b|$ at a corner endpoint. Fix
+\[
+ 0<\rho<\min\Big(\frac{\chi d}{4},\ \frac{\chi g d}{4m_{\max}}\Big),
+\]
+omitting the second entry when $m_{\max}=0$. Choose disjoint parameter
+neighborhoods of $p$ and $q$ whose images lie within distance $\rho$ of
+$p$ and $q$ and contain no other polygon corner. Each image is then two
+rays from a corner or part of one open straight edge. Consider any
+rectangle in $\RR$ with $P_0,P_1$ in the first neighborhood and $P_2,P_3$
+in the second, and put $u=P_1-P_0=P_2-P_3$, $v=P_3-P_0$ and
+$\hat u=u/|u|$.
+
+\emph{Cone.} As in the proof of Lemma~\ref{lem:collisions}, $u\cdot v=0$
+gives
+\[
+ |\hat u_x|\le\frac{|v-(q-p)|}{d}\le\frac{|P_0-p|+|P_3-q|}{d}
+ <\frac{2\rho}{d}<\frac{\chi}{2}.
+\]
+
+\emph{Exhaustion of supports.} At a corner, two points on one ray, or the
+corner and a point on one ray, have difference parallel to that ray, so
+$|\hat u_x|\ge\chi$, which is impossible. The two points therefore lie
+strictly on the two different rays. At an edge-interior endpoint both
+points lie on the unique open edge there, which stability makes vertical.
+There is no alternative edge or corner support in the neighborhood.
+
+\emph{Slope order.} At a corner let the two points be
+$A=r_a(\eta,m_a)$ and $B=r_b(\eta,m_b)$ with $r_a,r_b>0$, and put $D=A-B$,
+so that $D/|D|=\pm\hat u$. Since $|(\eta,m)|\le1/\chi$, we have
+$|D|\le(r_a+r_b)/\chi$, while $|D_x|=|r_a-r_b|$. Hence
+\[
+ |r_a-r_b|=|\hat u_x|\,|D|<\frac{2\rho}{\chi d}(r_a+r_b)=:\theta(r_a+r_b).
+\]
+Write $D_y=\tfrac12(m_a-m_b)(r_a+r_b)+\tfrac12(m_a+m_b)(r_a-r_b)$. The
+first term has absolute value at least $\tfrac12g(r_a+r_b)$, and the
+second less than $m_{\max}\theta(r_a+r_b)<\tfrac12g(r_a+r_b)$ by the choice of
+$\rho$. Thus $\sgn D_y=\sgn(m_a-m_b)$: the higher point lies on the ray
+of larger slope.
+
+\emph{Vertical order.} Since $|P_0-p|,|P_3-q|<\rho<d/4$, we have
+$v_x>d/2$ and $|v_y|<2\rho$. Also $|\hat u_x|<\chi/2\le1/2$, so
+$|\hat u_y|>\sqrt3/2$. If $\hat u_y>0$, then
+\[
+ \det(\hat u,v)=\hat u_xv_y-\hat u_yv_x<\rho-\tfrac{\sqrt3}{4}\,d<0,
+\]
+contradicting counterclockwise orientation. Hence $\hat u_y<0$, so $P_0$
+is above $P_1$; since $P_2-P_3=u$, also $P_3$ is above $P_2$.
+
+Consequently, at a corner at $p$ the point $P_0$ lies on the incident ray
+of larger slope and $P_1$ on the other, and at a corner at $q$ the same
+holds for $P_3$ and $P_2$. At an edge-interior endpoint the two points are
+ordered in the same way on the vertical edge. These are precisely the
+coordinates of Section~\ref{sec:ends}: $\alpha>\beta$ at $p$,
+$\delta>\gamma$ at $q$, and $y_3>y_2$ on a vertical edge, with the endpoint
+exchange described there when the only corner is $q$. Every estimate above
+holds at each rectangle of the chosen neighborhood, so no sequential
+argument is needed. After shrinking $\rho$ so that these coordinates lie
+where the branches of Section~\ref{sec:ends} are unique, those branches
+exhaust the physical locus there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conditional}]
+Lemmas~\ref{lem:collisions} and \ref{lem:support}, with the unique physical
+branches in Section~\ref{sec:ends}, identify every boundary point and its
+entire nearby locus. Conversely those branches realize every stable diameter.
+There are finitely many candidates: vertex--vertex chords and perpendicular
+feet from a vertex to a nonincident edge. Each unordered diameter has the
+four boundary states \eqref{eq:states}.
+(H2) gives smooth charts at edge-interior rectangles, and (H3) with
+Lemma~\ref{lem:gluing} gives piecewise smooth charts at one-corner rectangles.
+The stable end branches give half-charts. Since $X$ is a closed subset of
+the compact torus, these charts make it a compact one-manifold with boundary.
+A finite cover by connected charts gives finitely many components, each a
+circle or closed interval.
+
+The interior orientation glues by Lemma~\ref{lem:gluing}. Its inward sign is
+positive precisely at extremal ends and negative precisely at saddle ends.
+An oriented compact interval has one inward and one outward end, proving
+the componentwise pairing.
+
+The cyclic action is free on distinct tuples and on \eqref{eq:states}.
+No nonidentity cyclic element stabilizes an interval: its restriction would
+be a finite-order homeomorphism of a compact interval and hence have a fixed
+point. Thus intervals occur in free orbits of four. Each diameter supplies
+one orbit of ends, yielding the claimed matching in the quotient. Distinct
+curve parameters cannot exchange cyclic order along an interval. Cyclic
+relabeling can permute named order types, so the quotient statement uses their
+cyclic orbits.
+\end{proof}
+
+\begin{corollary}[Graceful components]\label{cor:graceful}
+Under (H1)--(H3), the quotient matching of Theorem~\ref{thm:conditional}
+restricts to a perfect matching between the extremal and the saddle
+diameters that bound graceful interval components.
+\end{corollary}
+\begin{proof}
+Retain precisely the interval components
+whose nondegenerate rectangles are graceful, and retain their boundary
+diameters. Constancy of curve order makes each interval wholly retained
+or wholly omitted, and cyclic relabeling preserves this selection.
+Each diameter has one cyclic orbit of boundary states and a unique incident
+branch at each state, so a retained diameter cannot also be incident to
+an omitted interval. The quotient pairing therefore restricts to a perfect
+matching between the retained extremal and retained saddle diameters.
+This does not assert that every stable diameter belongs to this restriction.
+\end{proof}
+
+\section{Constructing the generic class}\label{sec:genericity}
+This section constructs the open dense class of Theorem~\ref{thm:generic} in
+five steps, Lemmas~\ref{lem:p1}--\ref{lem:p3}, each of which excludes a
+closed nowhere dense set of polygons.
+
+We use the following standard semialgebraic facts: projection preserves
+semialgebraicity and cannot increase dimension; closure preserves dimension;
+a zero-dimensional semialgebraic set is finite; a semialgebraic family with
+finite fibers has dimension at most that of its base. A semialgebraic subset
+of lower dimension has nowhere dense closure. These are background inputs
+from real algebraic geometry; see \cite{bcr}. The implicit function theorem
+and the classification of compact one-manifolds are the other general inputs.
+
+\subsection{Coordinates and preliminary exclusions}\label{subsec:coords}
+\begin{lemma}\label{lem:p1}
+The polygons that avoid the algebraic exclusions listed below form an open
+dense subset of $\PP_N$, and every such polygon satisfies (H1).
+\end{lemma}
+\begin{proof}
+With noncollinear adjacent edges, ordered supporting lines are independent
+local coordinates: neighboring lines recover polygon vertices by
+intersection, and consecutive vertices recover their line. These smooth
+maps are inverse. Small variations preserve simplicity.
+
+First exclude coincident support lines for distinct edges, parallel or
+perpendicular distinct lines, triple concurrency,
+and vertex chords perpendicular to incident edges. These are finite proper
+algebraic conditions in line or vertex coordinates, after clearing nonzero
+denominators. A chord equal to the incident edge gives its nonzero squared
+length; every other such dot-product condition is a nonzero polynomial in
+free vertices. Excluding vertical lines supplies a slope/intercept chart
+and loses only a nowhere dense set. A nonzero polynomial cannot vanish on
+a nonempty open set, so each excluded zero set is closed and nowhere dense
+in $\PP_N$. Thus these exclusions leave an open dense class and imply (H1).
+\end{proof}
+
+\subsection{No rectangle through two polygon vertices}\label{subsec:two}
+\begin{lemma}\label{lem:twocorners}
+An open dense subset of $\PP_N$ has no inscribed rectangle with two or more
+vertices at polygon vertices.
+\end{lemma}
+The proof is a uniform codimension-two calculation on the incidence of
+rectangles through two polygon vertices, carried out before projection to
+the space of polygons.
+\begin{proof}
+Three rectangle vertices form a right triangle. For every polygon-vertex
+triple exclude the three proper right-angle polynomial zero sets. It remains
+to treat exactly two polygon corners. The five-dimensional rectangle space
+has the global parametrization
+\begin{equation}\label{eq:rectspace}
+R_0=p,\quad R_1=p+u,\quad R_2=p+u+hJu,\quad R_3=p+hJu,
+\qquad u\ne0,\ h>0,
+\end{equation}
+where $p,u\in\R^2$ and $J$ rotates by $\pi/2$.
+Fix two polygon indices at $R_0,R_j$, $j=1$ or $2$; cyclic shifts and
+exchange of those indices cover every adjacent or diagonal placement.
+Assign the other rectangle points $Y_1,Y_2$ to two open polygon edges. The
+remaining $N-2$ polygon vertices give $2N-4$ free coordinates.
+
+Let $g_{Y_1}(A,B)=\det(Y_1-A,B-A)$. Its endpoint derivatives are
+\begin{equation}\label{eq:incderiv}
+D_Ag_{Y_1}[H]=\det(H,Y_1-B),\qquad D_Bg_{Y_1}[H]=\det(Y_1-A,H).
+\end{equation}
+The following directional minors establish rank two everywhere on every
+feasible physical incidence:
+\begin{enumerate}
+\item If both targets use the same edge $(A,B)$, both endpoints are free.
+Set $v=Y_2-Y_1$ and vary $A$ or $B$ in direction $Jv$. The derivative determinant is
+\begin{equation}\label{eq:sameminor}
+|v|^2(B-A)\cdot v\ne0.
+\end{equation}
+On incidence the four points are collinear, while $A\ne B$ and $Y_1\ne Y_2$.
+\item For disjoint edges $(A,B),(C,D)$, choose $B,D$ free. Vary them in
+directions $J(Y_1-A),J(Y_2-C)$, respectively. The matrix is diagonal with
+determinant $|Y_1-A|^2|Y_2-C|^2>0$.
+\item For edges $(Z,B),(Z,D)$ sharing a fixed endpoint, $B,D$ are free.
+The corresponding determinant is $|Y_1-Z|^2|Y_2-Z|^2>0$.
+\item For $(A,Z),(Z,B)$ with $Z,B$ free, hold $A$ fixed and vary $Z$ by
+$J(Y_1-A)$ or $B$ by $J(Y_2-Z)$. The matrix is
+\begin{equation}\label{eq:sharedminor}
+\begin{pmatrix}|Y_1-A|^2&0\\(B-Y_2)\cdot(Y_1-A)&|Y_2-Z|^2\end{pmatrix},
+\end{equation}
+with strictly positive determinant. The other outer endpoint $A$ may be free
+or fixed. Each squared distance is nonzero because $Y_1,Y_2$ are not polygon vertices.
+\end{enumerate}
+An edge cannot have both endpoints fixed, nor can a common assigned edge
+have any fixed endpoint: three rectangle vertices would be collinear.
+The remaining case is a shared free endpoint with both outer endpoints fixed.
+Normalize the rectangle by an invertible affine map to
+$R_0=(0,0),R_1=(1,0),R_2=(1,1),R_3=(0,1)$.
+This normalization is used only for incidence and segment membership.
+Write $U,U'$ for the fixed outer endpoints and $Z$ for their common free
+neighbor. The target $Y_1$ must lie strictly between $U$ and $Z$, and $Y_2$
+strictly between $U'$ and $Z$. Table~\ref{tab:fourrow} lists all
+possibilities.
+\begin{table}[H]\centering\small
+\caption{A shared free endpoint $Z$ with both outer endpoints fixed, after
+normalizing the rectangle to the unit square. In every case the required
+lines have no admissible common point $Z$.}\label{tab:fourrow}
+\begin{tabular}{cccp{.35\linewidth}}
+\toprule
+$U,U'$ & $Y_1,Y_2$ & Lines $UY_1$, $U'Y_2$ & Obstruction \\
+\midrule
+$R_0,R_1$ & $R_3,R_2$ & $x=0,\ x=1$ & Parallel; no common $Z$. \\
+$R_0,R_1$ & $R_2,R_3$ & $y=x,\ y=1-x$ & $Z=(1/2,1/2)$; $Y_1$ and $Y_2$ lie
+beyond $Z$, not between the fixed endpoint and $Z$. \\
+$R_0,R_2$ & $R_1,R_3$ & $y=0,\ y=1$ & Parallel; no common $Z$. \\
+$R_0,R_2$ & $R_3,R_1$ & $x=0,\ x=1$ & Parallel; no common $Z$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+The first two rows exhaust adjacent fixed vertices, and the last two
+exhaust opposite fixed vertices. Exchanging $U,U'$ or the cyclic labels
+introduces no new incidence pattern.
+
+Table~\ref{tab:supports} summarizes the support classification used by
+the four minors.
+\begin{table}[H]\centering\small
+\caption{The two assigned polygon edges in the proof of
+Lemma~\ref{lem:twocorners}, and the rank calculation or exclusion used for
+each case.}\label{tab:supports}
+\begin{tabular}{p{.43\linewidth}p{.47\linewidth}}
+\toprule
+Assigned polygon edges & Rank calculation or exclusion \\
+\midrule
+Equal & Both endpoints free; item 1. \\
+Disjoint & Each has a free endpoint; item 2. \\
+Share a fixed endpoint & Both other endpoints free; item 3. \\
+Share a free endpoint; an outer endpoint free & Orient the edges so that
+this endpoint is $B$; item 4. \\
+Share a free endpoint; both outer endpoints fixed & Excluded by
+Table~\ref{tab:fourrow}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+An assigned edge with two fixed endpoints would contain three distinct
+rectangle vertices. This explains the free-endpoint requirements in
+Table~\ref{tab:supports}, including the disjoint case.
+
+These cases exhaust all $N$: two cyclic polygon edges coincide, are disjoint,
+or share exactly one endpoint, which is fixed or free. The free case has a
+free outer endpoint or the impossible arrangement just treated. For $N=3$
+there are too few free vertices for a feasible case, so the incidence is empty.
+
+The two constraints have rank two in free-vertex coordinates, hence also
+in full rectangle/vertex coordinates. The physical incidence has dimension
+at most $5+(2N-4)-2=2N-1$ by the implicit function theorem. Strict segment,
+distinctness and simplicity conditions only restrict this regular zero set.
+The incidence is semialgebraic, as is its polygon projection. Closing the
+finite union of projections still has dimension at most $2N-1$.
+Its complement, intersected with the right-angle exclusions, is open dense
+and has no rectangle containing two polygon vertices. This step imports
+no polygon-specific genericity theorem.
+\end{proof}
+
+\subsection{Support exhaustion and rank}\label{subsec:rank}
+\begin{lemma}\label{lem:p2}
+Outside a further closed nowhere dense set of the polygons of
+Lemma~\ref{lem:p1}, every inscribed rectangle has four distinct supporting
+lines, or three with one adjacent or opposite repetition; (H2) holds; and
+the full-line locus of each such support assignment is regular.
+\end{lemma}
+\begin{proof}
+No support line contains three rectangle vertices. Two assigned edges
+cannot suffice: adjacent pairs would force parallel lines, while opposite
+pairs put the diagonal center in both polygon-edge interiors, violating
+simplicity. Thus only four distinct supports or three supports with one
+adjacent or opposite repetition occur.
+
+For four distinct lines write $P_i=(x_i,m_ix_i+b_i)$. On a nonvertical line
+$x_i$ is an affine function of $t_i$ with nonzero slope, so ranks may be
+computed in the coordinates $x_i$. The equations $E=0$ are linear in
+$(x_2,x_3)$ with determinant $m_2-m_3\ne0$, so they give $x_2,x_3$ as affine
+functions of $(x_0,x_1)$. Substituting into $K$ gives a quadratic
+$q(x_0,x_1)$ with symmetric homogenized $3\times3$ matrix $Q$. Since
+$\partial(E_x,E_y)/\partial(x_2,x_3)$ is invertible, at a zero of $F$ the
+rank of $DF$ is two plus the rank of $dq$. If $\det Q\ne0$, the conic $q=0$
+is nonsingular, so $dq\ne0$ at each of its affine points and $DF$ has rank
+three.
+
+The quantity $\det Q$ is a single rational function of the slopes and
+intercepts of the four assigned lines, in their order, with denominator a
+power of $m_2-m_3$. Its numerator is a nonzero polynomial: the lines
+$y=0,y=x,y=2x+1,y=3x+4$ give
+\begin{equation}\label{eq:conic}
+q=3x_0^2-10x_0x_1+4x_1^2+3x_0-8x_1,\qquad \det Q=3.
+\end{equation}
+The supporting lines of distinct edges are independent coordinates. For any
+four distinct edges, in any order, the numerator is therefore this nonzero
+polynomial evaluated at independent variables, and its zero set is closed
+and nowhere dense, also inside any open set of simple polygons. There are
+finitely many ordered assignments.
+
+For adjacent repetition rotate the repeated line horizontal and write
+$P_0=(x_0,0),P_1=(x_1,0)$ and $P_i=(x_i,m_ix_i+b_i)$ for $i=2,3$.
+Nonparallel and nonperpendicular exclusions make the other slopes finite
+and nonzero. On a rectangle, $x_2=x_1,x_3=x_0$, and
+\begin{equation}\label{eq:adjminor}
+\det D_{(x_0,x_1,x_2)}F=m_2(x_1-x_0)\ne0.
+\end{equation}
+The residual line is $m_2x_1+b_2=m_3x_0+b_3$. Its coefficients $m_2,m_3$
+are nonzero, so along it $x_0$ and $x_1$, and hence $x_3=x_0$ and $x_2=x_1$,
+have nonzero velocity at every point.
+
+For opposite repetition write
+$P_0=(x_0,0), P_1=(u_0+u_1y,y), P_2=(x_2,0), P_3=(v_0+v_1z,z)$; the
+coefficients $u_1,v_1$ are finite because the lines of $P_1,P_3$ are not
+parallel to the repeated line. On $E_x=0$,
+\begin{equation}\label{eq:oppminor}
+\det D_{(x_0,x_2,z)}F=x_2-x_0\ne0,
+\end{equation}
+nonzero because $P_0\ne P_2$.
+These computations prove (H2) and regularity on the corresponding full-line
+nondegenerate loci, needed next.
+\end{proof}
+
+\subsection{Stationary vertex maps}\label{subsec:stationary}
+\begin{lemma}\label{lem:stationary}
+Under the conditions of Lemma~\ref{lem:p2}, each vertex map has only
+finitely many stationary configurations on the full-line locus of each
+support assignment.
+\end{lemma}
+\begin{proof}
+On a regular full-line rectangle locus, the $i$th vertex map is stationary
+exactly when the signed cofactor $C_i$ deleting column $i$ vanishes: its
+velocity is the nonzero line tangent times the $i$th kernel component.
+Adjacent repetition has no stationary vertices by the residual line above.
+
+For opposite repetition, $E_y=0$ gives $z=-y$. Write the horizontal
+coordinates of $P_1,P_3$ as $c(y)+\zeta(y),c(y)-\zeta(y)$, where
+$c=c_0+c_1y$ and $\zeta=z_0+z_1y$. If $z_0=0$, the lines of $P_1$ and $P_3$
+would meet on the repeated line, a triple concurrence; hence $z_0\ne0$.
+The rectangle's center is the midpoint $(c,0)$ of $P_1P_3$, and its
+half-diagonal is $\sqrt{\zeta^2+y^2}>0$. So the repeated vertices are at
+$c\pm\sqrt{\zeta^2+y^2}$, smooth functions of $y$. Differentiating in $y$
+and squaring shows that their stationarity implies
+\begin{equation}\label{eq:stationary}
+p(y)=c_1^2(\zeta^2+y^2)-(z_1\zeta+y)^2=0.
+\end{equation}
+Its constant and quadratic coefficients are $p_0=z_0^2(c_1^2-z_1^2)$ and
+$p_2=(1+z_1^2)(c_1^2-1-z_1^2)$, and the coefficients satisfy
+\begin{equation}\label{eq:stationarycoef}
+\frac{p_0}{z_0^2}-\frac{p_2}{1+z_1^2}=1.
+\end{equation}
+Thus $p_0,p_2$ do not both vanish, $p$
+is a nonzero polynomial of degree at most two, and at most two parameters
+$y$ occur, each with two sign choices. The other vertices have vertical
+velocities $1,-1$ and are never stationary.
+
+For four distinct supports, fix a vertex $P_i$, fix a point $O$ on its
+line, and translate $O$ to zero. A rectangle with $P_i=O$ has adjacent
+vertices $Y_1=A+su$ and $Y_2=B+tv$ on the two adjacent lines and opposite
+vertex $Y_1+Y_2$. If the opposite line is $n\cdot x=n_0$, its equation gives
+$t=\phi s+\psi$ with $\phi=-(n\cdot u)/(n\cdot v)$, finite and nonzero
+because the opposite line is parallel to neither adjacent line. The right
+angle $Y_1\cdot Y_2=0$ is then a quadratic in $s$ with leading coefficient
+$\phi(u\cdot v)\ne0$, by the nonperpendicular exclusion. Hence at most
+two rectangles have $P_i=O$. The stationary set of $P_i$ is the zero set of
+$C_i$ on the regular one-manifold. If it were infinite, being
+semialgebraic, it would contain an open arc. The velocity of $P_i$ would
+vanish identically there, so $P_i$ would be constant on that arc,
+contradicting this bound. Thus every vertex has only finitely
+many stationary configurations in every support pattern.
+\end{proof}
+
+\subsection{One-corner faces and completion}\label{subsec:faces}
+\begin{lemma}\label{lem:p3}
+Outside a further closed nowhere dense set, every inscribed rectangle with
+exactly one vertex at a polygon corner satisfies the rank condition of (H3).
+\end{lemma}
+\begin{proof}
+Suppose a rectangle has exactly one polygon corner $P_i=A\cap B$. (H3) asks
+that the cofactor $C_i$ deleting column $i$ be nonzero there. As in
+Lemma~\ref{lem:gluing}, $C_i$ depends on the point $P_i$ and on the
+tangents at the other three vertices, not on a tangent at $P_i$, so this
+condition is the same whether $P_i$ is regarded as a point of $A$ or of $B$.
+First let $B$ be unused by the other three rectangle vertices and assign
+$P_i$ to $A$. Let $\lambda$ be the $2N-2$ parameters of the lines other
+than $B$, restricted to the open dense set where the exclusions of
+Sections~\ref{subsec:coords} and~\ref{subsec:rank} hold for the lines of
+this support assignment $\mathcal A$; polygons outside it are already excluded.
+None of the needed full-line rank or stationary-finiteness conditions
+involve $B$. With four line-point parameters $t$, put
+\begin{align}\label{eq:ZW}
+\mathcal Z_{\mathcal A,i}&=\{(\lambda,t):F_\lambda(t)=0,\ C_i(\lambda,t)=0,
+\ t\text{ gives a distinct counterclockwise rectangle}\},\\
+\mathcal W_{\mathcal A,i}&=\{(\lambda,t,\mu,\nu):(\lambda,t)\in \mathcal Z_{\mathcal A,i},
+\ \nu=y_i(\lambda,t)-\mu x_i(\lambda,t)\}.
+\end{align}
+For each such $\lambda$ the fiber of $\mathcal Z_{\mathcal A,i}$ is finite by
+Section~\ref{subsec:stationary}, so the finite-fiber result gives
+$\dim \mathcal Z_{\mathcal A,i}\leq2N-2$.
+The line $B:y=\mu x+\nu$ through $P_i$ adds one parameter, so
+$\dim \mathcal W_{\mathcal A,i}\leq2N-1$. Its projection to $(\lambda,\mu,\nu)$ contains
+all bad one-corner polygons for this assignment. Nonparallel $A,B$ make
+their intersection unique. Simplicity, segment membership and the earlier
+exclusions only restrict this set. Semialgebraic projection and closure
+therefore give a nowhere dense exceptional closure in the line chart.
+
+Table~\ref{tab:faces} gives the exhaustive face split. Each incident line
+$A$ or $B$ already contains the corner and can contain at most one further
+rectangle vertex; the table counts their use by the other three vertices.
+\begin{table}[H]\centering\small
+\caption{Face split at a rectangle with exactly one polygon corner
+$P_i=A\cap B$, by the numbers of other rectangle vertices on $A$ and on
+$B$.}\label{tab:faces}
+\begin{tabular}{cp{.68\linewidth}}
+\toprule
+Numbers on $A,B$ & Treatment \\
+\midrule
+$(0,0)$ & Assign the corner to $A$; $B$ is unused. Apply $\mathcal Z,\mathcal W$. \\
+$(1,0)$ & Assign the corner to $A$; $B$ is unused. Apply $\mathcal Z,\mathcal W$. \\
+$(0,1)$ & Exchange $A,B$ and apply $\mathcal Z,\mathcal W$. \\
+$(1,1)$ & Both lines used; the rank calculation below applies. \\
+Any count at least 2 & Three collinear rectangle vertices; impossible. \\
+\bottomrule
+\end{tabular}
+\end{table}
+In the unused-line rows, the assigned four supports have either four
+distinct lines or three with adjacent or opposite repetition, by
+Section~\ref{subsec:rank}. Hence its stationary-finiteness result covers
+every $\mathcal Z$-fiber used here; no additional support pattern is implicit.
+
+If both incident lines are used, each contains exactly one other rectangle
+vertex. Relative to the corner, the two other vertices on $A,B$ are chosen from
+the two adjacent vertices and the unique opposite vertex. Thus they are
+either both adjacent or one adjacent and one opposite; two opposite
+vertices are impossible because there is only one. The first option is
+excluded since the incident
+lines would be perpendicular. Relabeling by the dihedral group of the
+labels does not change the rank of the relevant three-column minor: a
+cyclic relabeling changes $F$ on $F=0$ by an invertible linear map, by
+\eqref{eq:cyclic}, and the reflection $(P_0,P_1,P_2,P_3)\mapsto
+(P_0,P_3,P_2,P_1)$ leaves $E$ and $K$ unchanged. After such a relabeling and
+a rotation making $A$ horizontal,
+$P_0=0$, $P_1=(a,0)$, $P_2=t(d_x,d_y)$ and
+$P_3=W+q(c_x,c_y)$. On a rectangle $a\ne0$ and $P_{3x}=0$, whence
+\begin{equation}\label{eq:faceminor}
+\det D_{(a,t,q)}F=-a c_xd_y\ne0.
+\end{equation}
+Here $d_y\ne0$ by nonparallel incident lines and $c_x\ne0$ by exclusion
+of perpendicular support pairs. This exhausts one-corner rectangles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:generic}]
+Intersect all finite algebraic complements, the two-corner exclusion, and
+the complements of the projected exceptional closures above. The result
+is open dense in the nonvertical line chart, hence open dense in $\PP_N$.
+By Lemmas~\ref{lem:p1}--\ref{lem:p3} it satisfies (H1)--(H3).
+\end{proof}
+
+\section{Scope}\label{sec:scope}
+The proof does not identify which adjacent label pairs collapse at the two
+ends. Those separate collapse types govern the two limits of labeled aspect
+ratio; extremum/saddle pairing alone does not force an aspect-one crossing.
+No statement is made for arbitrary nongeneric polygons or rough Jordan limits.
+
+Correctness and priority have not been independently certified. The
+accompanying research record contains a bounded literature screen, not a
+certificate that the conjecture is still open or that the argument is new.
+Neither the symbolic nor the numerical checks of Section~\ref{sec:checks}
+are a verdict on correctness or novelty, and independent specialist review
+remains necessary.
+
+\section{Computational checks}\label{sec:checks}
+Five accompanying audits\,\pending{author: identify the fifth audit} check the displayed cyclic/cofactor, end-distance,
+support-rank and uniform-incidence identities, with numerical incidence
+checks kept separate. The uniform directional-minor identities are exact
+polynomial identities; their geometric nonvanishing and the global topology
+are analytic steps in the argument. Two numerical campaigns trace every
+interval from every stable diameter by continuation: 1,759 random
+simple polygons with $3\le N\le10$, and 510 polygons with $4\le N\le10$
+perturbed to within $10^{-2}$--$10^{-3}$ of a degeneracy (nearly flat
+corners, nearly parallel edges, nearly perpendicular chords, vertices nearly
+on other edges). In both, every
+traced interval joins an extremal to a saddle diameter, the orientation
+points inward exactly at extremal ends, and the ends pair reciprocally;
+failures in first runs were traced to start-point and cutoff settings and
+cleared on rerun. Polygons closer to degeneracy, adversarial searches, and
+the hypotheses (H2)--(H3) themselves were not tested.
+
+A Lean~4 formalization (mathlib v4.35.0) checks the finite algebraic
+identities of Sections~\ref{sec:orientation}, \ref{sec:ends} and
+\ref{sec:genericity}, including Tables~\ref{tab:partitions}
+and~\ref{tab:fourrow}, and the explicit inequalities behind
+Lemmas~\ref{lem:collisions} and~\ref{lem:support}, with no unproved steps
+and only the standard axioms. It does not cover the implicit function
+theorem steps, the compactness argument, the semialgebraic dimension counts
+or the classification of compact one-manifolds, and its Jacobian matrices
+are entered by hand rather than derived.
+
+\paragraph{Supplementary material and code availability.} The audits, the
+check scripts, both numerical campaigns, the Lean formalization, the
+research record with its
+literature screen, the list of external inputs and a stepwise internal
+audit are available at \pending{URL or DOI to be supplied by the author}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bcr} J. Bochnak, M. Coste and M.-F. Roy,
+\emph{Real Algebraic Geometry}, Ergebnisse der Mathematik und ihrer
+Grenzgebiete, 3rd series, vol. 36, Springer, 1998.
+\url{https://doi.org/10.1007/978-3-662-03718-8}.
+\bibitem{trichotomy} R. E. Schwartz,
+\emph{A Trichotomy for Rectangles Inscribed in Jordan Loops},
+\emph{Geom. Dedicata} \textbf{208} (2020), 177--196; preprint
+arXiv:1804.00740v4, 2019.
+\url{https://arxiv.org/abs/1804.00740v4}.
+\bibitem{sweepouts} R. E. Schwartz,
+\emph{Rectangle Coincidences and Sweepouts}, preprint, arXiv:1809.03070v3,
+2018. \url{https://arxiv.org/abs/1809.03070v3}.
+\bibitem{fourlines} R. E. Schwartz,
+\emph{Four Lines and a Rectangle}, \emph{Exp. Math.},
+\url{https://doi.org/10.1080/10586458.2019.1671923}; author-hosted
+preprint, August 4, 2019.
+\url{https://www.math.brown.edu/reschwar/Papers/fourlines.pdf}.
+\bibitem{coincidence} R. E. Schwartz,
+\emph{Inscribed rectangle coincidences}, \emph{Adv. Geom.} \textbf{21}
+(2021), no.~3, 313--324. \url{https://doi.org/10.1515/advgeom-2021-0012};
+author-hosted preprint, November 16, 2019.
+\url{https://www.math.brown.edu/reschwar/Papers/coincidence.pdf}.
+\end{thebibliography}
+\end{document}

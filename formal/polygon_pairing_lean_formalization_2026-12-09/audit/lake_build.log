@@ -1,0 +1,119 @@
+⚠ [1611/1639] Replayed Pairing.Identities
+warning: Pairing\Identities.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Identities.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Identities.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Identities.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Identities.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing/Identities.lean:23:13: Variable name `P2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Pairing/Identities.lean:136:0: 'Pairing.E_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:137:0: 'Pairing.K_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:138:0: 'Pairing.cof_cc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:139:0: 'Pairing.DFcc_mulVec_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:140:0: 'Pairing.cc_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:141:0: 'Pairing.ce_E_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:142:0: 'Pairing.ce_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:143:0: 'Pairing.cof_ce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Identities.lean:144:0: 'Pairing.ce_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1612/1639] Replayed Pairing.Rev4
+warning: Pairing\Rev4.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Rev4.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Rev4.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Rev4.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Pairing/Rev4.lean:316:0: 'Pairing.mulVec_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:317:0: 'Pairing.cof_cyclic_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:318:0: 'Pairing.det_Mcyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:319:0: 'Pairing.K_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:320:0: 'Pairing.E_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:321:0: 'Pairing.det_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:322:0: 'Pairing.rect_param_EK' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:323:0: 'Pairing.rect_of_EK' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:324:0: 'Pairing.gInc_step_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:325:0: 'Pairing.gInc_step_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:326:0: 'Pairing.same_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:327:0: 'Pairing.same_minor_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:328:0: 'Pairing.shared_minor_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:329:0: 'Pairing.minor_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:330:0: 'Pairing.fourrow1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:331:0: 'Pairing.fourrow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:332:0: 'Pairing.fourrow3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:333:0: 'Pairing.fourrow4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:334:0: 'Pairing.conic_E_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:335:0: 'Pairing.conic_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:336:0: 'Pairing.det_Qconic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:337:0: 'Pairing.conic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:338:0: 'Pairing.adj_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:339:0: 'Pairing.opp_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:340:0: 'Pairing.stationary_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:341:0: 'Pairing.stationary_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:342:0: 'Pairing.stationary_not_both_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:343:0: 'Pairing.right_angle_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:344:0: 'Pairing.opposite_line_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Rev4.lean:345:0: 'Pairing.ce_zero_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2276/2278] Replayed Pairing.Estimates
+warning: Pairing\Estimates.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing\Estimates.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pairing/Estimates.lean:146:31: Variable name `hs'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Pairing/Estimates.lean:146:46: Variable name `ht'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Pairing/Estimates.lean:165:60: Variable name `hχ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hχ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Pairing/Estimates.lean:171:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Pairing/Estimates.lean:171:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Pairing/Estimates.lean:195:75: Variable name `hθ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hθ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Pairing/Estimates.lean:226:49: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Pairing/Estimates.lean:269:17: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Pairing/Estimates.lean:269:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Pairing/Estimates.lean:332:0: 'Pairing.cone_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:333:0: 'Pairing.ray_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:334:0: 'Pairing.rho_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:335:0: 'Pairing.slope_order_of_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:337:0: 'Pairing.nrm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:338:0: 'Pairing.abs_dot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:339:0: 'Pairing.nrm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:340:0: 'Pairing.cone_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:341:0: 'Pairing.oneRay_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:342:0: 'Pairing.oppositeSign_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:343:0: 'Pairing.partition_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:344:0: 'Pairing.partition_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:345:0: 'Pairing.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:346:0: 'Pairing.ray_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:347:0: 'Pairing.slope_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pairing/Estimates.lean:348:0: 'Pairing.vertical_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2278 jobs).
+lake build exit: 0

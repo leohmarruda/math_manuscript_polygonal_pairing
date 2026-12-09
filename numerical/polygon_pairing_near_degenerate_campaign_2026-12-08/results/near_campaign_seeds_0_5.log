@@ -1,0 +1,43 @@
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+50 / 510 107 s
+FAIL 0 5 nearend 0.001 ["(7, ['fail', 'stuck at m=3.4e-16', '-1.0', '0'])", "('start', 11)", "('noninvolution', 4, 7)"]
+100 / 510 600 s
+FAIL 1 5 nearend 0.001 ["('start', 5)", "('noninvolution', 0, 5)"]
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+FAIL 0 7 nearedge 0.003 ["(6, ['fail', 'stuck at m=2.36e-16', '1.0', '0'])", "('pair', 8, 6, 'max', 'max')", "(16, ['fail', 'stuck at m=6.82e-15', '-1.0', '0'])"]
+150 / 510 795 s
+FAIL 0 9 perp 0.001 ["('pair', 0, 0, 'max', 'max')", "('noninvolution', 11, 0)"]
+FAIL 0 10 nearend 0.001 ["(2, ['fail', 'stuck at m=2.1e-10', '1.0', '0'])", "('start', 13)"]
+FAIL 1 6 perp 0.001 ["('start', 16)", "('start', 17)", "('noninvolution', 1, 17)"]
+FAIL 0 7 nearend 0.001 ["(12, ['fail', 'stuck at m=1.11e-16', '1.0', '0'])", "('start', 23)"]
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+FAIL 1 9 nearend 0.003 ["('start', 11)", "('noninvolution', 4, 11)"]
+200 / 510 1270 s
+FAIL 2 5 perp 0.01 ["(4, ['fail', 'stuck at m=3.26e-14', '1.0', '0'])", "(9, ['fail', 'stuck at m=2.22e-16', '-1.0', '0'])"]
+FAIL 1 9 perp 0.001 ["('start', 9)", "('noninvolution', 4, 9)"]
+FAIL 1 9 flat 0.001 ["('start', 27)", "('noninvolution', 7, 27)"]
+FAIL 2 6 nearend 0.001 ["('start', 10)", "('noninvolution', 5, 10)"]
+250 / 510 1657 s
+FAIL 1 9 nearend 0.01 ["(0, ['fail', 'stuck at m=1.68e-15', '1.0', '0'])", "(20, ['fail', 'stuck at m=5.55e-17', '-1.0', '0'])"]
+FAIL 2 6 nearedge 0.001 ["('pair', 6, 8, 'saddle', 'saddle')", "('noninvolution', 0, 8)", "('noninvolution', 6, 8)"]
+FAIL 2 8 flat 0.001 ["('start', 8)", "('noninvolution', 0, 8)"]
+FAIL 2 8 nearend 0.001 ["('start', 7)", "('noninvolution', 2, 7)"]
+300 / 510 2041 s
+FAIL 3 6 perp 0.003 ["(1, ['fail', 'stuck at m=3.38e-16', '-1.0', '0'])", "('start', 6)"]
+350 / 510 2338 s
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+FAIL 2 8 nearedge 0.003 ["(6, ['fail', 'stuck at m=6.92e-15', '-1.0', '0'])", "(13, ['fail', 'stuck at m=4.16e-17', '1.0', '0'])"]
+FAIL 4 4 nearend 0.001 ["EXC ValueError('cannot convert float NaN to integer')"]
+<scratch>\stage\polygon_pairing_numerical_campaign_2026-12-08\evidence\trace_tight.py:189: RuntimeWarning: invalid value encountered in divide
+  tan = delta*V/nrm
+400 / 510 2535 s
+FAIL 4 6 nearend 0.001 ["('start', 5)", "('noninvolution', 1, 5)"]
+FAIL 2 8 nearend 0.01 ["(16, ['fail', 'stuck at m=5.55e-16', '-1.0', '0'])", "('noninvolution', 6, 16)"]
+450 / 510 2906 s
+FAIL 2 8 parallel 0.001 ["(24, ['fail', 'stuck at m=7.41e-16', '-1.0', '0'])", "('noninvolution', 13, 24)"]
+500 / 510 3185 s
+Counter({'ok_fine1': 375, 'ok_loose': 68, 'ok_fine2': 44, 'FAIL': 22, 'ok_fine3': 1})

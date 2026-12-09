@@ -1,0 +1,22 @@
+# LaTeX build files (the paper's own log only; audit logs elsewhere are tracked)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Lean
+.lake/
+**/.lake/
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
