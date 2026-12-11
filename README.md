@@ -46,6 +46,8 @@ extends across polygon corners and points into a component exactly at its extrem
 | `paper/notes/VERIFICATION.md` | Step-by-step verification status of the proofs |
 | `paper/notes/NOVELTY_CHECK_2026-12-09.md` | Literature search for prior proofs: sources, verdicts and limits |
 | `paper/notes/AUDIT_LOG.md` | Adversarial audit rounds: objections and their resolutions |
+| `paper/notes/LEAN_STATEMENT_SCOPING.md` | What a Lean statement of the Saddle Conjecture would need, with an uncompiled sketch |
+| `claims.yaml` | Machine-readable record of every definition, hypothesis, theorem and lemma: statement, dependencies, verification status |
 | `paper/notes/LEAN_FORMALIZATION_NOTE_2026-12-09.md` | Correspondence between Lean theorems and `main.tex` line numbers |
 | `checks/` | SymPy/NumPy checks of the identities in Sections 2, 3 and 5, and an independent re-classification of diameter types |
 | `numerical/polygon_pairing_numerical_campaign_2026-12-08/` | Continuation campaign on 1,759 random simple polygons (N = 3–10) |
@@ -82,7 +84,8 @@ themselves. Independent specialist review remains necessary.
 
 Each release is archived on Zenodo. Earlier versions stay available there.
 
-- **Since v1.0 (not yet released):** DOI badge and citation for v1.0 added.
+- **Since v1.0 (not yet released):** DOI badge and citation for v1.0 added; `claims.yaml`
+  (machine-readable claim records); `paper/notes/LEAN_STATEMENT_SCOPING.md`.
 
 - **v1.0 (2026-12-09)**, first archived release, DOI [10.5281/zenodo.25022328](https://doi.org/10.5281/zenodo.25022328). Changes from the initial upload:
   - Manuscript: title-page status "unrefereed candidate proof"; Greene–Lobb

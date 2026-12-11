@@ -129,7 +129,8 @@ each incident to one interval component. Each interval joins an extremal end
 to a saddle end. Quotienting by cyclic relabeling gives a perfect matching
 between unordered extremal and unordered saddle diameters.
 
-Every labeled interval has constant cyclic order of its four curve parameters.
+On the interior of each labeled interval, the four curve parameters have
+constant cyclic order.
 The quotient matching inherits that order up to cyclic relabeling.
 \end{theorem}
 
@@ -231,7 +232,7 @@ If the corner parameter is $t_i$, apply the implicit function theorem on the
 two extended incident lines, solving for the other three parameters.
 The resulting graphs over the negative and positive sides of $t_i=0$ meet
 at the same point. Distinctness and positive geometric orientation persist.
-The signed cofactor deleting column $i$ depends on the point $P_i$ and the
+The minor $C_i=\det DF_{\widehat i}$ depends on the point $P_i$ and the
 other three edge tangents, but not on the one-sided tangent at $P_i$.
 It has the same nonzero limit from both sides. Since $V_i=(-1)^iC_i$, the
 parameter $t_i$ is strictly monotone along the oriented curve on both
@@ -556,10 +557,10 @@ The cyclic action is free on distinct tuples and on \eqref{eq:states}.
 No nonidentity cyclic element stabilizes an interval: its restriction would
 be a finite-order homeomorphism of a compact interval and hence have a fixed
 point. Thus intervals occur in free orbits of four. Each diameter supplies
-one orbit of ends, yielding the claimed matching in the quotient. Distinct
-curve parameters cannot exchange cyclic order along an interval. Cyclic
-relabeling can permute named order types, so the quotient statement uses their
-cyclic orbits.
+one orbit of ends, yielding the claimed matching in the quotient. The four
+curve parameters stay distinct on the interval interior, where they cannot
+exchange cyclic order. Cyclic relabeling can permute named order types, so
+the quotient statement uses their cyclic orbits.
 \end{proof}
 
 \begin{corollary}[Graceful components]\label{cor:graceful}
@@ -803,7 +804,7 @@ support assignment.
 \end{lemma}
 \begin{proof}
 On a regular full-line rectangle locus, the $i$th vertex map is stationary
-exactly when the signed cofactor $C_i$ deleting column $i$ vanishes: its
+exactly when the minor $C_i=\det DF_{\widehat i}$ vanishes: its
 velocity is the nonzero line tangent times the $i$th kernel component.
 Adjacent repetition has no stationary vertices by the residual line above.
 
@@ -851,7 +852,7 @@ exactly one vertex at a polygon corner satisfies the rank condition of (H3).
 \end{lemma}
 \begin{proof}
 Suppose a rectangle has exactly one polygon corner $P_i=A\cap B$. (H3) asks
-that the cofactor $C_i$ deleting column $i$ be nonzero there. As in
+that the minor $C_i=\det DF_{\widehat i}$ be nonzero there. As in
 Lemma~\ref{lem:gluing}, $C_i$ depends on the point $P_i$ and on the
 tangents at the other three vertices, not on a tangent at $P_i$, so this
 condition is the same whether $P_i$ is regarded as a point of $A$ or of $B$.
@@ -860,13 +861,20 @@ $P_i$ to $A$. Let $\lambda$ be the $2N-2$ parameters of the lines other
 than $B$, restricted to the open dense set where the exclusions of
 Sections~\ref{subsec:coords} and~\ref{subsec:rank} hold for the lines of
 this support assignment $\mathcal A$; polygons outside it are already excluded.
-None of the needed full-line rank or stationary-finiteness conditions
-involve $B$. With four line-point parameters $t$, put
+Use the horizontal coordinate $x_j$ on each assigned line. The derivative
+of $x_j$ with respect to the polygon parameter on that edge is nonzero.
+The minor obtained by deleting column $i$ in polygon coordinates equals
+the corresponding minor in the $x_j$ coordinates times the product of the
+three other coordinate derivatives. Those factors can depend on $B$.
+For fixed line-point coordinates, the vanishing of the minor is determined
+by the assigned lines. The full-line rank and stationary-finiteness
+conditions also depend only on those lines. Write $x=(x_0,x_1,x_2,x_3)$,
+take $C_i$ in these line coordinates, and put
 \begin{align}\label{eq:ZW}
-\mathcal Z_{\mathcal A,i}&=\{(\lambda,t):F_\lambda(t)=0,\ C_i(\lambda,t)=0,
-\ t\text{ gives a distinct counterclockwise rectangle}\},\\
-\mathcal W_{\mathcal A,i}&=\{(\lambda,t,\mu,\nu):(\lambda,t)\in \mathcal Z_{\mathcal A,i},
-\ \nu=y_i(\lambda,t)-\mu x_i(\lambda,t)\}.
+\mathcal Z_{\mathcal A,i}&=\{(\lambda,x):F_\lambda(x)=0,\ C_i(\lambda,x)=0,
+\ x\text{ gives a distinct counterclockwise rectangle}\},\\
+\mathcal W_{\mathcal A,i}&=\{(\lambda,x,\mu,\nu):(\lambda,x)\in \mathcal Z_{\mathcal A,i},
+\ \nu=y_i(\lambda,x)-\mu x_i\}.
 \end{align}
 For each such $\lambda$ the fiber of $\mathcal Z_{\mathcal A,i}$ is finite by
 Section~\ref{subsec:stationary}, so the finite-fiber result gives
@@ -878,16 +886,18 @@ their intersection unique. Simplicity, segment membership and the earlier
 exclusions only restrict this set. Semialgebraic projection and closure
 therefore give a nowhere dense exceptional closure in the line chart.
 
-Table~\ref{tab:faces} gives the exhaustive face split. Each incident line
-$A$ or $B$ already contains the corner and can contain at most one further
-rectangle vertex; the table counts their use by the other three vertices.
+Table~\ref{tab:faces} gives the exhaustive face split. Count the other
+rectangle vertices whose physical supporting edge is the polygon edge on
+$A$ or on $B$. A vertex lying only on an extension of an incident edge
+does not count for that edge. Each incident edge already contains the
+corner and can support at most one further rectangle vertex.
 \begin{table}[H]\centering\small
 \caption{Face split at a rectangle with exactly one polygon corner
-$P_i=A\cap B$, by the numbers of other rectangle vertices on $A$ and on
-$B$.}\label{tab:faces}
+$P_i=A\cap B$, by the number of other rectangle vertices supported by
+each incident polygon edge.}\label{tab:faces}
 \begin{tabular}{cp{.68\linewidth}}
 \toprule
-Numbers on $A,B$ & Treatment \\
+Support counts & Treatment \\
 \midrule
 $(0,0)$ & Assign the corner to $A$; $B$ is unused. Apply $\mathcal Z,\mathcal W$. \\
 $(1,0)$ & Assign the corner to $A$; $B$ is unused. Apply $\mathcal Z,\mathcal W$. \\
@@ -902,9 +912,9 @@ distinct lines or three with adjacent or opposite repetition, by
 Section~\ref{subsec:rank}. Hence its stationary-finiteness result covers
 every $\mathcal Z$-fiber used here; no additional support pattern is implicit.
 
-If both incident lines are used, each contains exactly one other rectangle
-vertex. Relative to the corner, the two other vertices on $A,B$ are chosen from
-the two adjacent vertices and the unique opposite vertex. Thus they are
+If both incident edges are used, each supports exactly one other rectangle
+vertex. Relative to the corner, these two vertices are chosen from the two
+adjacent vertices and the unique opposite vertex. Thus they are
 either both adjacent or one adjacent and one opposite; two opposite
 vertices are impossible because there is only one. The first option is
 excluded since the incident

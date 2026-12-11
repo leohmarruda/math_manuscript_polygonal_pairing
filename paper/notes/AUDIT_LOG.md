@@ -10,7 +10,8 @@ family share blind spots.
 substantive change, by reviewers from at least two model families (for example Anthropic and
 OpenAI).
 
-**Status after round 1:** not met. 0 clean rounds since the last substantive change.
+**Working-source status after round 2:** stop rule remains open. One clean scoped round
+since the last substantive change. The archived v1.0 record reflects round 1.
 
 ---
 
@@ -43,7 +44,62 @@ OpenAI).
 
 ---
 
-## Instruction for round 2 (use with a reviewer from another model family)
+## Round 2, 2026-12-10
+
+- Reviewer: a fresh OpenAI model agent given the full working manuscript without the
+  prior audit findings. This is a different model family from round 1 and the same
+  family as one of the manuscript's collaborators. It is model audit evidence.
+- Scope: Lemmas 4.1–4.2 and 5.1–5.5, the assemblies of Theorems 1.1 and 1.2,
+  and Corollary 4.3. The reviewer used the manuscript's semialgebraic dimension facts.
+- [observation: scoped analytic audit] No proof gap found. The reviewer rederived all
+  four incidence minors in Lemma 5.2 and checked all shared-endpoint cases before
+  projection. The weakest checked step was Lemma 5.5's unused-incident-line argument.
+  The reviewer checked that the retained support lines alone determine the stationary
+  configurations and that the omitted line contributes just one parameter.
+
+| Location | Finding | Severity | Disposition |
+| --- | --- | --- | --- |
+| Theorem 1.1 and its proof | Four-parameter cyclic order is defined on the interval interior, where the parameters are distinct. | Presentation | Explicitly restricted the sentence to the interval interior. |
+| Corner gluing | The formula for the orientation component applies a sign to the minor, so using “signed cofactor” for that minor was ambiguous. | Presentation | Defined the minor as the determinant obtained by deleting the column. |
+| Lemma 5.1 | The line chart is valid after adjacent collinearity and vertical edges are excluded in vertex coordinates. | Check | The reviewer confirmed that the chart and subsequent density argument apply. |
+| Lemma 5.5, face split | A prior internal check exhibited a rectangle vertex on an extended incident line whose physical supporting edge is different. | Presentation | Clarified the face counts in the working source before round 2. |
+
+The reference requested in round 1 for compact one-manifold classification is still
+open as a presentation item. No substantive proof change in this round.
+
+**Round result:** one clean scoped round. The stop rule requires another consecutive
+clean round from a different model family.
+
+### Targeted follow-up on the unused support line (2026-12-11 UTC)
+
+[observation: collaborator reconstruction and exact symbolic check] Use horizontal
+coordinates on the retained, nonvertical supporting lines. The chain rule gives
+the polygon-coordinate Jacobian by multiplying each line-coordinate column by
+the nonzero parameter derivative of its horizontal coordinate. Deleting column
+\(i\) leaves the product of the other three column scales in the determinant.
+Reversing an edge parameter tests the sign case. A zero scale would require a
+vertical support or zero edge speed, both outside this chart. Varying the omitted
+line can change these scales and the physical segment limits. The line-coordinate
+equations and the vanishing condition themselves use only the retained supports.
+The working proof now spells out this coordinate change. The finite-fiber and
+dimension argument is the same as in round 2.
+
+Executed from the project root with Python 3.14.0 and SymPy 1.14.0. The four
+deleted-column identities for a symbolic 3-by-4 Jacobian all returned zero
+differences. This verifies the rescaling identity. The finite-fiber and
+dimension steps were checked analytically.
+
+```powershell
+python -c 'import sympy as s; from math import prod; J=s.Matrix(3,4,s.symbols("a:12")); d=s.symbols("d:4"); D=s.diag(*d); assert all(s.expand((J*D)[:,[j for j in range(4) if j!=i]].det()-prod(d[j] for j in range(4) if j!=i)*J[:,[j for j in range(4) if j!=i]].det())==0 for i in range(4)); print("PASS")'
+```
+
+**Round 3 attempt:** Claude Code 2.1.322, configured for Opus, returned a DNS
+error (ENOTFOUND) before any audit response. The analysis above is a collaborator
+check. The clean-round count remains one.
+
+---
+
+## Instruction for the next round (use with a reviewer from another model family)
 
 Attach `paper/main.pdf` (or `main.tex`) and paste:
 

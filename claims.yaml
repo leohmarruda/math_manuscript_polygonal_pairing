@@ -1,0 +1,428 @@
+# Machine-readable claim records for "Extremum-saddle pairing for polygonal rectangle
+# families". One record per definition, hypothesis, theorem, lemma and recorded observation.
+# Statements use LaTeX notation as in paper/main.tex. The PDF and the .tex file govern if this
+# file disagrees with them; please report any disagreement as an issue.
+
+schema_version: 1
+
+paper:
+  title: Extremum-saddle pairing for polygonal rectangle families
+  authors:
+    - name: Arruda, Leo H. M.
+      affiliation: Independent researcher
+  version: "1.0"
+  date: 2026-12-09
+  doi_v1_0: 10.5281/zenodo.25022328
+  repository: https://github.com/leohmarruda/math_manuscript_polygonal_pairing
+  manuscript_pdf: paper/main.pdf
+  manuscript_source: paper/main.tex
+  status: unrefereed candidate proof
+  ai_use: >-
+    Developed with substantial help from AI language models (GPT-6 and Claude Opus), which
+    also wrote most of the check scripts and the Lean code. The author directed and checked
+    the work but cannot certify every step.
+  msc2020: {primary: [51M04], secondary: [14P10, 53A04]}
+  keywords: [inscribed rectangles, rectangular peg problem, Saddle Conjecture, simple polygons,
+             semialgebraic genericity, AI-assisted mathematics]
+  related_records:
+    verification_table: paper/notes/VERIFICATION.md
+    audit_log: paper/notes/AUDIT_LOG.md
+    novelty_report: paper/notes/NOVELTY_CHECK_2026-12-09.md
+    checks_summary: paper/notes/CHECKS.md
+    lean_note: paper/notes/LEAN_FORMALIZATION_NOTE_2026-12-09.md
+    lean_statement_scoping: paper/notes/LEAN_STATEMENT_SCOPING.md
+
+vocabulary:
+  type: [definition, hypothesis, conjecture, theorem, lemma, corollary, observation]
+  status:
+    claimed-proof: complete proof in the manuscript; correctness not independently established
+    claimed-proof-with-open-items: proof given; items listed under open_items remain
+    conjecture: stated, not proved
+    cited: result of another author, used as stated
+    observation: computational or reading-based finding with the scope given
+    convention: a definition or hypothesis; nothing to prove
+  verification_kinds:
+    read: checked by reading only (author and AI models)
+    symbolic: identity or computation checked in SymPy/NumPy (folder checks/)
+    lean: Lean 4 theorem in formal/polygon_pairing_lean_formalization_2026-12-09/
+    numerical: numerical continuation campaigns (folder numerical/)
+    adversarial_audit: round of paper/notes/AUDIT_LOG.md
+    specialist_review: review by a human specialist (none so far)
+
+claims:
+
+  # ---------------------------------------------------------------- definitions
+
+  - id: def-rectangle-locus
+    type: definition
+    tex_label: subsec:setting
+    location: {section: "1.1"}
+    statement: >-
+      For a simple labeled N-gon \Gamma parametrized affinely on each edge by a circle \T, a
+      labeled rectangle is a tuple t=(t_0,t_1,t_2,t_3) of distinct parameters whose points
+      P_i=\Gamma(t_i) occur counterclockwise around a nondegenerate rectangle. With
+      E=P_0-P_1+P_2-P_3, K=(P_1-P_0)\cdot(P_3-P_0), F=(E_x,E_y,K), \RR is the counterclockwise
+      part of the zero set of F among distinct parameters, and X=\overline{\RR}\subset\T^4.
+    status: convention
+
+  - id: def-stable-diameter
+    type: definition
+    location: {section: "1.1"}
+    statement: >-
+      With \Phi(p,q)=|p-q|^2/2, a stable diameter is an unordered nonzero chord pq with at
+      least one polygon-corner endpoint, perpendicular to the edge at any edge-interior
+      endpoint, and with the two open incident rays at each corner strictly on one side of
+      the perpendicular line through that corner. It is extremal if it is a strict local
+      minimum or maximum of \Phi on the product of the two curve neighborhoods, and a saddle
+      if it has four alternating distance sectors there.
+    status: convention
+
+  - id: def-boundary-states
+    type: definition
+    location: {section: "1.1", equation: eq:states}
+    statement: >-
+      The four boundary states of a stable diameter pq are (p,p,q,q), (p,q,q,p), (q,q,p,p)
+      and (q,p,p,q).
+    status: convention
+
+  # ---------------------------------------------------------------- hypotheses
+
+  - id: hyp-H1
+    type: hypothesis
+    location: {section: "1.1"}
+    statement: >-
+      Incident edges are noncollinear; distinct edge lines are not parallel; no chord between
+      polygon vertices is perpendicular to an incident edge at either endpoint.
+    status: convention
+    established_generically_by: [lem-5.1]
+
+  - id: hyp-H2
+    type: hypothesis
+    location: {section: "1.1"}
+    statement: >-
+      At each rectangle whose vertices lie in open edges, the derivative of F in the four
+      edge parameters has rank three.
+    status: convention
+    established_generically_by: [lem-5.3]
+
+  - id: hyp-H3
+    type: hypothesis
+    location: {section: "1.1"}
+    statement: >-
+      No rectangle contains two polygon corners. At a one-corner rectangle, the derivative
+      of F in the other three parameters is invertible.
+    status: convention
+    established_generically_by: [lem-5.2, lem-5.5]
+
+  # ---------------------------------------------------------------- source conjecture
+
+  - id: conj-saddle-schwartz
+    type: conjecture
+    source:
+      citation: R. E. Schwartz, Four Lines and a Rectangle, Exp. Math., section 3.1
+      doi: 10.1080/10586458.2019.1671923
+      preprint: https://www.math.brown.edu/reschwar/Papers/fourlines.pdf
+    statement: >-
+      Generically, the proper arcs of the space of rectangles inscribed in a polygon connect
+      extreme diameters to saddles. (A proper arc is an arc component along which the aspect
+      ratio tends to 0 or infinity at both ends, the degenerating rectangles accumulating on
+      a pair of diameters.)
+    status: conjecture
+    claimed_resolution: [thm-1.1, thm-1.2]
+    notes: >-
+      Schwartz proved the generic convex-quadrilateral case (Four Lines, Theorem 3.2) and
+      reported the pairing experimentally for graceful arcs (Inscribed Rectangle
+      Coincidences). The correspondence between proper arcs and the interval components of X
+      is discussed in paper/notes/LEAN_STATEMENT_SCOPING.md.
+
+  # ---------------------------------------------------------------- main results
+
+  - id: thm-1.1
+    type: theorem
+    title: Conditional pairing
+    tex_label: thm:conditional
+    location: {section: "1.1", proof_section: "4"}
+    statement: >-
+      Under (H1)-(H3), X is a compact piecewise smooth one-manifold with boundary. Every
+      stable diameter gives exactly four cyclically related boundary states, each incident to
+      one interval component. Each interval joins an extremal end to a saddle end.
+      Quotienting by cyclic relabeling gives a perfect matching between unordered extremal and
+      unordered saddle diameters. Every labeled interval has constant cyclic order of its four
+      curve parameters; the quotient matching inherits that order up to cyclic relabeling.
+    hypotheses: [hyp-H1, hyp-H2, hyp-H3]
+    depends_on: [orientation-sec-2, lem-2.1, end-models-sec-3, lem-4.1, lem-4.2,
+                 ext-classification-1-manifolds, ext-implicit-function-theorem]
+    status: claimed-proof-with-open-items
+    verification:
+      read: [assembly into a compact one-manifold, cyclic action and matching]
+      numerical: >-
+        1,759 random simple polygons (N = 3-10) and 510 near-degenerate polygons (N = 4-10):
+        every traced interval joins an extremal to a saddle diameter, with the orientation
+        pointing inward exactly at extremal ends.
+      adversarial_audit: [round-1]
+      specialist_review: none
+    open_items:
+      - Add a reference for the classification of compact one-manifolds with boundary in
+        the piecewise smooth setting (audit round 1, item 2).
+    novelty: >-
+      No prior proof found within the search of 2026-12-09
+      (paper/notes/NOVELTY_CHECK_2026-12-09.md); closest work Greene-Lobb, arXiv:2604.17116,
+      which does not address the distance type of the ends.
+
+  - id: thm-1.2
+    type: theorem
+    title: Genericity
+    tex_label: thm:generic
+    location: {section: "1.1", proof_section: "5"}
+    statement: >-
+      For every fixed N >= 3, an open dense subset U_N of the space of simple labeled N-gons
+      satisfies (H1)-(H3). Consequently Theorem 1.1 applies on U_N.
+    depends_on: [lem-5.1, lem-5.2, lem-5.3, lem-5.4, lem-5.5, ext-semialgebraic-facts]
+    status: claimed-proof
+    verification:
+      read: [semialgebraic dimension counts, closure and density arguments]
+      symbolic: [directional minors, example conic det Q = 3, stationary coefficients, face minor]
+      lean: [incidence minors, Table 2 rows, conic example, stationary coefficients]
+      adversarial_audit: [round-1]
+      specialist_review: none
+    not_tested: >-
+      Whether (H2)-(H3) hold on the polygons of the numerical campaigns was not checked.
+
+  - id: cor-4.3
+    type: corollary
+    title: Graceful components
+    tex_label: cor:graceful
+    location: {section: "4"}
+    statement: >-
+      Under (H1)-(H3), the quotient matching of Theorem 1.1 restricts to a perfect matching
+      between the extremal and the saddle diameters that bound graceful interval components.
+    depends_on: [thm-1.1]
+    status: claimed-proof
+    verification: {read: [whole proof], adversarial_audit: [round-1]}
+    relation_to_literature: >-
+      The graceful case is the one Schwartz reported experimentally in Inscribed Rectangle
+      Coincidences, section 1.
+
+  # ---------------------------------------------------------------- supporting results
+
+  - id: lem-1.3
+    type: lemma
+    title: Terminology
+    tex_label: lem:terminology
+    location: {section: "1.2", proof_section: "3.3"}
+    statement: >-
+      Under (H1), stable diameters coincide with the diameters of Four Lines, section 3.1,
+      and the non-extreme diameters there are exactly the saddles defined here.
+    hypotheses: [hyp-H1]
+    depends_on: [end-models-sec-3]
+    status: claimed-proof
+    verification:
+      read: [whole proof]
+      numerical: 17,918 + 5,286 diameters reclassified by sampling the distance, 0 mismatches
+
+  - id: orientation-sec-2
+    type: lemma
+    title: Cofactor orientation and its invariance
+    location: {section: "2"}
+    statement: >-
+      At a rank-three zero, \iota_V\Omega=dE_x\wedge dE_y\wedge dK defines a nonzero kernel
+      vector V with V_i=(-1)^i\det DF_{\hat i}. Cyclic relabeling and orientation-preserving
+      plane rotations preserve the induced orientation.
+    status: claimed-proof
+    verification:
+      symbolic: [Laplace identity, cyclic and rotation invariance on random rectangles]
+      lean: [mulVec_cof, cof_cyclic_orientation, det_Mcyc, E_rot, K_rot]
+      read: [the step dF' = M dF on F = 0]
+
+  - id: lem-2.1
+    type: lemma
+    title: Corner gluing
+    tex_label: lem:gluing
+    location: {section: "2"}
+    statement: >-
+      At a one-corner rectangle satisfying (H3), the two incident edge cells form one local
+      piecewise smooth interval, with agreeing orientations.
+    hypotheses: [hyp-H3]
+    depends_on: [ext-implicit-function-theorem]
+    status: claimed-proof
+    verification: {read: [whole proof]}
+
+  - id: end-models-sec-3
+    type: lemma
+    title: The two stable end models
+    location: {section: "3.1-3.2"}
+    statement: >-
+      Near a two-corner stable diameter and near a corner-edge stable diameter, the physical
+      locus is a unique half-branch; the inward orientation sign is -\eta_p\eta_q
+      (two corners) or -\eta (corner-edge), which is positive exactly at extremal diameters
+      and negative exactly at saddles.
+    status: claimed-proof
+    verification:
+      symbolic: [kernels, cofactors, distance expansions, inward signs]
+      lean: [cof_cc, DFcc_mulVec_w, cc_distance, ce_branch, cof_ce, ce_distance]
+      notes: Jacobian matrices are entered by hand in Lean, not derived.
+
+  - id: lem-4.1
+    type: lemma
+    title: Collision classification
+    tex_label: lem:collisions
+    location: {section: "4"}
+    statement: >-
+      Under (H1), rectangle diameter has a positive lower bound, every point of X minus \RR
+      is a collision, and each collision limit of \RR is a boundary state of a stable
+      diameter.
+    hypotheses: [hyp-H1]
+    status: claimed-proof
+    verification:
+      lean: [cone_L1, oneRay_L1, oppositeSign_L1, partition_adjacent, partition_opposite]
+      read: [compactness and subsequence argument]
+      adversarial_audit: [round-1]
+    history: >-
+      v1.0 added the sentence showing that every point of X minus \RR is a collision
+      (audit round 1, item 1).
+
+  - id: lem-4.2
+    type: lemma
+    title: Full local support
+    tex_label: lem:support
+    location: {section: "4"}
+    statement: >-
+      Near each boundary state of a stable diameter, every rectangle of \RR has the support
+      assignment used in Section 3.
+    status: claimed-proof
+    verification:
+      lean: [cone_bound, cone_rho, ray_exhaust, slope_order, slope_order_of_cone, vertical_order,
+             ray_gap_bound, rho_slope]
+      read: [statement about neighborhoods of the boundary state]
+      adversarial_audit: [round-1]
+
+  - id: lem-5.1
+    type: lemma
+    tex_label: lem:p1
+    location: {section: "5.1"}
+    statement: >-
+      The polygons that avoid the listed algebraic exclusions form an open dense subset of
+      the space of simple N-gons, and every such polygon satisfies (H1).
+    status: claimed-proof
+    verification: {read: [whole proof], adversarial_audit: [round-1]}
+
+  - id: lem-5.2
+    type: lemma
+    title: No rectangle through two polygon vertices
+    tex_label: lem:twocorners
+    location: {section: "5.2"}
+    statement: >-
+      An open dense subset of the space of simple N-gons has no inscribed rectangle with two
+      or more vertices at polygon vertices.
+    depends_on: [ext-semialgebraic-facts, ext-implicit-function-theorem]
+    status: claimed-proof
+    verification:
+      symbolic: [four directional minors, Table 2 rows]
+      lean: [incidence minors, Table 2 rows]
+      read: [semialgebraic dimension count]
+      adversarial_audit: [round-1]
+
+  - id: lem-5.3
+    type: lemma
+    title: Support exhaustion and rank
+    tex_label: lem:p2
+    location: {section: "5.3"}
+    statement: >-
+      Outside a further closed nowhere dense set, every inscribed rectangle has four distinct
+      supporting lines, or three with one adjacent or opposite repetition; (H2) holds; and the
+      full-line locus of each such support assignment is regular.
+    depends_on: [lem-5.1, ext-semialgebraic-facts]
+    status: claimed-proof
+    verification:
+      symbolic: [example conic det Q = 3, adjacent and opposite repetition minors]
+      lean: [conic example, adjacent and opposite minors]
+      read: [semialgebraic dimension count]
+      adversarial_audit: [round-1]
+
+  - id: lem-5.4
+    type: lemma
+    title: Stationary vertex maps
+    tex_label: lem:stationary
+    location: {section: "5.4"}
+    statement: >-
+      Under the conditions of Lemma 5.3, each vertex map has only finitely many stationary
+      configurations on the full-line locus of each support assignment.
+    depends_on: [lem-5.3]
+    status: claimed-proof
+    verification:
+      symbolic: [p_0/z_0^2 - p_2/(1+z_1^2) = 1, leading coefficient phi(u.v)]
+      lean: [stationary coefficients, right-angle quadratic]
+      read: [arc argument for the four-distinct-lines case]
+      adversarial_audit: [round-1]
+
+  - id: lem-5.5
+    type: lemma
+    title: One-corner faces and completion
+    tex_label: lem:p3
+    location: {section: "5.5"}
+    statement: >-
+      Outside a further closed nowhere dense set, every inscribed rectangle with exactly one
+      vertex at a polygon corner satisfies the rank condition of (H3).
+    depends_on: [lem-5.3, lem-5.4, ext-semialgebraic-facts]
+    status: claimed-proof
+    verification:
+      symbolic: [face minor -a c_x d_y]
+      read: [dimension count of Z and W, closure and density]
+      adversarial_audit: [round-1]
+
+  # ---------------------------------------------------------------- external inputs
+
+  - id: ext-semialgebraic-facts
+    type: lemma
+    status: cited
+    statement: >-
+      Projection preserves semialgebraicity and cannot increase dimension; closure preserves
+      dimension; a zero-dimensional semialgebraic set is finite; a semialgebraic family with
+      finite fibers has dimension at most that of its base; a semialgebraic set of lower
+      dimension has nowhere dense closure.
+    source: Bochnak, Coste, Roy, Real Algebraic Geometry
+
+  - id: ext-implicit-function-theorem
+    type: theorem
+    status: cited
+    statement: The implicit function theorem.
+
+  - id: ext-classification-1-manifolds
+    type: theorem
+    status: cited
+    statement: >-
+      Every compact connected one-manifold with boundary is homeomorphic to a circle or a
+      closed interval.
+    open_items: [Reference to be added (audit round 1, item 2).]
+
+  # ---------------------------------------------------------------- observations and negative results
+
+  - id: obs-numerical-campaigns
+    type: observation
+    status: observation
+    statement: >-
+      In 1,759 random simple polygons (N = 3-10) and 510 near-degenerate polygons (N = 4-10,
+      within 10^-2 to 10^-3 of a degeneracy), every interval traced from every stable
+      diameter joins an extremal to a saddle diameter, and the ends pair reciprocally.
+    scope: >-
+      Random sampling, not exhaustive. Not tested: adversarial searches, polygons closer to
+      degeneracy, the hypotheses (H2)-(H3) themselves, constant cyclic order, circle
+      components.
+    location: numerical/ and paper/notes/CHECKS.md
+
+  - id: obs-four-lines-thm-3.2-step
+    type: observation
+    status: observation
+    about: Proof of Theorem 3.2 in R. E. Schwartz, Four Lines and a Rectangle
+    statement: >-
+      As read by the author, the proof of Theorem 3.2 uses that a convex quadrilateral has no
+      minimal diameters and two or three maximal ones, with both diagonals among them. The
+      convex quadrilateral (0,0), (10,0), (9,1), (1,6/5) has exactly one maximal diameter, the
+      side from (0,0) to (10,0), and neither diagonal is a diameter. Among 673 rational convex
+      quadrilaterals satisfying (H1)-(H3), one to four maximal diameters occurred, and the
+      conclusion of Theorem 3.2 held in every case.
+    confidence: >-
+      The author may be misreading the proof. The conclusion of Theorem 3.2 is not
+      contradicted; only the cited step seems to need another argument.
+    evidence: Computation made for the two-page summary of 2026-12-09; script not yet in this
+      repository.
